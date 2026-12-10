@@ -1,5 +1,5 @@
 {
- "version": "2.2.8",
+ "version": "2.2.9",
  "last_updated": "2026-12-10",
  "last_updated_at": "2026-12-10T11:42:16+05:00",
  "settings": {
@@ -4219,6 +4219,52 @@
    "reply_date": null,
    "domain_age_years": null,
    "referring_domains": null
+  },
+  {
+   "id": 75,
+   "serial_no": 75,
+   "name": "LawNext (LawSites by Robert Ambrogi)",
+   "url": "https://lawnext.com/",
+   "niche": "Legal & Law Firms",
+   "secondary_niche": "Legal technology",
+   "topics": "SaaS contract law",
+   "da_moz": null,
+   "dr_ahrefs": 76,
+   "monthly_traffic": 3498,
+   "organic_traffic": 3498,
+   "top_country": "United States",
+   "traffic_tier1_pct": 71.34,
+   "spam_score": null,
+   "quality_status": "Pending",
+   "red_flags": "",
+   "last_post_date": "2026-12-08",
+   "editor_name": "Robert Ambrogi (Bob Ambrogi)",
+   "contact_email": "ambrogi@gmail.com",
+   "contact_form_url": "",
+   "vendor_price": null,
+   "client_price": null,
+   "net_profit": null,
+   "outreach_status": "New Lead",
+   "notes": "REPLACEMENT for Business Law Today (businesslawtoday.org), rejected for SEMrush organic traffic 1,339/month. LawNext is Robert Ambrogi's legal-technology trade publication (LawSites blog), live and actively publishing bylined articles (1-8 Dec 2026). CLIENT FIT: best for a legal-tech / SaaS contract-law client (CLM or contract-AI vendor) or a practice-management / e-discovery software client writing a genuine expert article (product review, comparison, buyer guide, how-to, case study). NOT a fit for a generic promotional backlink: the programme is free and editorial, vendor pieces must be non-commercial and not salesy, and no paid-placement price is published, so the client price cannot be set until the editor replies (vendor_price null). METRICS: Organic traffic 3,498/month (SEMrush via HypeStat, https://hypestat.com/info/lawnext.com). CAUTION: the HypeStat snapshot was last updated June 2024 (monthly-visits series Mar-May 2024), so re-verify with a fresh SEMrush/Ahrefs check before quoting the figure to a client; the site is demonstrably still active (bylined posts 1-8 Dec 2026). DR 76 (Ahrefs via LaunchRanked, checked 12 Nov 2026, https://launchranked.com/directories/lawnext-directory). DR is ABOVE the 35-65 band; qualifies only under the Rule 3 exception because LawNext is a niche trade publication (not mass media) with direct contributor access verified. DA (Moz) UNVERIFIED: no free checker yielded a figure and LawNext is absent from the published DA/DR lists checked (Solvid 302-site list, inklaws/nextlawsuits 101-law-sites lists; SEO Sandwich legal list now 404). Spam Score (Moz) UNVERIFIED. SEMrush Authority Score 44/100 (HypeStat). Tier-1 share 71.34% (US 61.72%, Canada 5.96%, UK 3.66%; Philippines 6.28%, Germany 4.29% not Tier-1). Top country United States 61.72%. CONTRIBUTION: verified invitation to authors (https://www.lawnext.com/2022/09/an-invitation-to-authors-share-your-legal-tech-insights-experiences-and-expertise-on-lawnext.html) - pitch by email to editor Robert Ambrogi (ambrogi@gmail.com); authors get an author page with bio; articles also highlighted on the LawSites blog and in email newsletters. Guest posts are actually published, e.g. 'Guest Post: From Experiment to Essential - How Legal AI is Changing Everything for my Team' by Joe Stephens (Steno), Mar 2025 (https://www.lawnext.com/2025/03/guest-post-from-experiment-to-essential-how-legal-ai-is-changing-everything-for-my-team.html). LINK TYPE UNVERIFIED: the guest-post author-bio box links to the author's employer site (Steno, steno.com) and LinkedIn, but rel (dofollow/nofollow) could not be verified from a text fetch; note the separate LawNext Directory listing carries NO followable link (JS button, per LaunchRanked Nov 2026), so value sits in the article/author bio, not the directory listing. RECENT BYLINED ARTICLES (all by Bob Ambrogi, within 60 days): 8 Dec 2026 (AI-assisted opinions study), 7 Dec 2026 (Clio Bench launch), 3 Dec 2026 (ABA website down; Nitro Automate), 2 Dec 2026 (Spellbook rebrand), 1 Dec 2026 (vLex/Clio; LeaseChat) - homepage https://www.lawnext.com/. RULE 4: no casino/betting/CBD/adult/essay/crypto; not a guest-post dump; no steep drop in the snapshot (traffic +57.92% MoM). Domain 15 years old, HTTPS, Google Safe Browsing clean, 1,675 linking domains, 2,977 backlinks (HypeStat). Word count not published (editor gives format/length guidance on request). REJECTED DURING THIS SEARCH (organic below 1,500): eDiscovery Journal 17, Complex Discovery 887, Legal IT Insider 915; Ironclad no SEMrush organic data; Solicitor News no HypeStat page.",
+   "metrics_source": "SEMrush via HypeStat (organic traffic 3,498, countries, Authority Score 44); Ahrefs DR via LaunchRanked (DR 76, checked 12 Nov 2026); LawNext site (contribution invitation, recent articles, guest-post example); DA and Spam Score UNVERIFIED (no free checker yielded figures)",
+   "metrics_checked_on": "2026-12-10",
+   "created_at": "2026-12-10",
+   "updated_at": "2026-12-10",
+   "wfu": "https://www.lawnext.com/2022/09/an-invitation-to-authors-share-your-legal-tech-insights-experiences-and-expertise-on-lawnext.html",
+   "req": "",
+   "link": "Not Checked",
+   "editorial_policy_url": "https://www.lawnext.com/2022/09/an-invitation-to-authors-share-your-legal-tech-insights-experiences-and-expertise-on-lawnext.html",
+   "link_type": "Not Checked",
+   "word_count_limit": "",
+   "criteria_result": "Meets",
+   "failed_criteria": [],
+   "link_compliance_risk": "Medium",
+   "first_email_date": null,
+   "followup_due_date": null,
+   "followup_sent_date": null,
+   "reply_date": null,
+   "domain_age_years": 15,
+   "referring_domains": 1675
   }
  ],
  "activity_log": [
@@ -4297,6 +4343,11 @@
    "ts": "2026-12-10T16:40:00+05:00",
    "record": "49 sites",
    "detail": "Added 49 new sites (10 per niche x 5, minus Business Law Today rejected for SEMrush organic 1,339 < 1,500 floor). Status New Lead. 1 Legal replacement pending."
+  },
+  {
+   "ts": "2026-12-10T16:56:00+05:00",
+   "record": "LawNext",
+   "detail": "Added 1 Legal replacement (LawNext, lawnext.com) for Business Law Today. DR 76 above 35-65 band, qualifies under Rule 3 exception (niche trade publication, contributor access verified). Organic traffic 3,498 (SEMrush via HypeStat, snapshot June 2024, re-verify before quoting). Total now 50 new sites."
   }
  ]
 }
