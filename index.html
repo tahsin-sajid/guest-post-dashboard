@@ -334,6 +334,9 @@ body.client-view .sn[data-nav="log"], body.client-view .sn[data-nav="backup"], b
 .list-card .table-wrap{border:0;border-radius:0;padding:0 12px}
 .sort-active{color:#2563eb!important;border-color:#2563eb!important;background:var(--blue-bg)!important}
 .unsaved-pill{cursor:pointer}
+.side-foot { padding: 12px 8px 0; }
+.side-foot .unsaved-pill { display: inline-flex; width: 100%; justify-content: center; }
+#unsavedPillSide[hidden] { display: none; }
 .result-line{display:none}
 tbody td{vertical-align:middle;padding:8px 10px}
 thead th{overflow:hidden;text-overflow:ellipsis}
@@ -407,6 +410,8 @@ input.row-check,input.row-check-all{width:18px;height:18px;accent-color:var(--li
 <a class="sn" href="#" data-nav="log"><span class="ic">&#9776;</span>Activity Log</a>
 <a class="sn" href="#" data-nav="backup"><span class="ic">&#10515;</span>Backup</a>
 <a class="sn" href="#" data-nav="settings"><span class="ic">&#9881;</span>Settings</a>
+<a class="sn" href="#" data-nav="smartlists"><span class="ic">&#9733;</span>Smart Lists</a>
+<div class="side-foot"><span class="unsaved-pill" id="unsavedPillSide" hidden>Unsaved changes &#9662;</span></div>
 </nav>
 <div class="shell">
 <header class="topbar">
@@ -414,7 +419,6 @@ input.row-check,input.row-check-all{width:18px;height:18px;accent-color:var(--li
     <div class="topbar-row">
       <button type="button" class="btn icon-btn" id="menuBtn" aria-label="Open menu">&#9776;</button>
       <button type="button" class="topbar-item" id="viewTab">All Websites</button>
-      <button type="button" class="topbar-item" id="smartTab">Smart Lists</button>
       <button type="button" class="btn btn-primary" id="addSmartListBtn">+ Add Smart List</button>
       <button type="button" class="btn icon-btn" id="topMoreBtn" aria-label="More actions" aria-haspopup="true" aria-expanded="false">&#8942;</button>
       <div class="more-menu" id="moreMenu" hidden></div>
@@ -481,7 +485,6 @@ input.row-check,input.row-check-all{width:18px;height:18px;accent-color:var(--li
         <button type="button" class="btn" id="filtersBtn">Filters</button>
         <button type="button" class="btn" id="sortBtn">Sort</button>
         <span class="count-pill" id="countPill">20 Websites</span>
-        <span class="unsaved-pill" id="unsavedPill" hidden>Unsaved changes &#9662;</span>
         <button type="button" class="btn" id="colsBtn">Columns</button>
         <label class="sr" for="search">Search websites</label>
         <input type="search" class="ghl-search ctl" id="search" placeholder="Search websites" autocomplete="off">
@@ -510,7 +513,6 @@ input.row-check,input.row-check-all{width:18px;height:18px;accent-color:var(--li
         <button type="button" class="btn" id="filtersBtnClient">Filters</button>
         <button type="button" class="btn" id="sortBtnClient">Sort</button>
         <span class="count-pill" id="clientCountPill">20 Websites</span>
-        <span class="unsaved-pill" id="unsavedPillClient" hidden>Unsaved changes &#9662;</span>
         <button type="button" class="btn" id="colsBtnClient">Columns</button>
         <label class="sr" for="clientSearch">Search client sites</label>
         <input type="search" class="ghl-search ctl" id="clientSearch" placeholder="Search client sites" autocomplete="off">
@@ -525,13 +527,6 @@ input.row-check,input.row-check-all{width:18px;height:18px;accent-color:var(--li
     </div>
 <div class="table-footer"><span class="page-label">Page 1 of 1</span><span class="page-right"><select class="ctl page-size" aria-label="Rows per page"><option value="10">10</option><option value="20" selected>20</option><option value="50">50</option></select><button type="button" class="btn page-prev" disabled>Prev</button><button type="button" class="btn page-num active">1</button><button type="button" class="btn page-next" disabled>Next</button></span></div>
     </div>
-  </section>
-
-  <section aria-label="Smart lists" id="smartSection" hidden>
-    <h2>Smart Lists</h2>
-    <p style="color:var(--muted);font-size:14px;margin:0 0 8px;">Saved filter sets. Click a list to apply its filters live to the table.</p>
-    <div class="row" style="margin:0 0 12px;"><button type="button" class="btn btn-primary" id="newSmartListBtn">+ New Smart List</button></div>
-    <div class="list-card"><div id="smartListRows"></div></div>
   </section>
 
   <section aria-label="Follow-ups" id="followupsSection" hidden>
@@ -879,6 +874,14 @@ function summarizeRange(sites) {
 // ==PURE-END==
 </script>
 <div class="drawer-overlay" id="drawerOverlay" hidden></div>
+<aside class="drawer" id="smartSide" aria-label="Smart lists">
+  <div class="drawer-head"><h2>Smart Lists</h2><button type="button" class="btn icon-btn" id="smartSideClose" aria-label="Close">&#10005;</button></div>
+  <div class="drawer-body">
+    <p style="color:var(--muted);font-size:14px;margin:0 0 12px;">Saved filter sets. Click a list to apply its filters live to the table.</p>
+    <div class="row" style="margin:0 0 12px;"><button type="button" class="btn btn-primary" id="newSmartListBtn">+ New Smart List</button></div>
+    <div class="list-card"><div id="smartListRows"></div></div>
+  </div>
+</aside>
 <aside class="drawer" id="filterDrawer" aria-label="Filters">
   <div class="drawer-head"><h2>Filters</h2><button type="button" class="btn icon-btn" id="drawerClose" aria-label="Close">&#10005;</button></div>
   <div class="drawer-body">
@@ -1262,7 +1265,6 @@ var VIEW_SECTIONS = {
   dashboard: ["summarySection"],
   all: ["allSection"],
   client: ["clientSection"],
-  smartlists: ["smartSection"],
   followups: ["followupsSection"],
   report: ["reportSection"],
   log: ["logSection"],
@@ -1270,22 +1272,36 @@ var VIEW_SECTIONS = {
   settings: ["settingsSection"]
 };
 var currentView = "all";
+function openSmartSide() {
+  renderSmartLists();
+  ["filterDrawer", "colsDrawer", "smartDrawer"].forEach(function (id) { var el = $(id); if (el) el.classList.remove("open"); });
+  var s = $("smartSide"); if (s) s.classList.add("open");
+  var o = $("drawerOverlay"); if (o) o.hidden = false;
+  document.querySelectorAll(".sn").forEach(function (x) { x.classList.toggle("active", x.getAttribute("data-nav") === "smartlists"); });
+  document.body.classList.remove("nav-open");
+}
+function closeSmartSide() {
+  var s = $("smartSide"); if (s) s.classList.remove("open");
+  if (!["filterDrawer", "colsDrawer", "smartDrawer"].some(function (id) { var el = $(id); return el && el.classList.contains("open"); })) {
+    var o = $("drawerOverlay"); if (o) o.hidden = true;
+  }
+  document.querySelectorAll(".sn").forEach(function (x) { if (x.getAttribute("data-nav") === "smartlists") x.classList.remove("active"); });
+}
 function showView(name) {
   if ((name === "followups" || name === "log" || name === "backup" || name === "settings") && sheetView === "client") { toastMsg("Switch to All Websites to see this."); return; }
+  if (name === "smartlists") { openSmartSide(); return; }
+  closeSmartSide();
   currentView = name;
   if (name === "all") sheetView = "my";
   if (name === "client") sheetView = "client";
   var vt = $("viewTab");
   if (vt) vt.textContent = sheetView === "client" ? "Client Sheet" : "All Websites";
-  var st = $("smartTab");
-  if (st) st.classList.toggle("active", name === "smartlists");
   Object.keys(VIEW_SECTIONS).forEach(function (v) {
     VIEW_SECTIONS[v].forEach(function (id) { var el = $(id); if (el) el.hidden = (v !== name); });
   });
   if (name === "report") buildReport();
   if (name === "settings") { var p = $("settingsPanel"); if (p) p.open = true; }
   if (name === "followups") renderFollowups();
-  if (name === "smartlists") renderSmartLists();
   buildTopMenu();
   document.querySelectorAll(".sn").forEach(function (x) { x.classList.toggle("active", x.getAttribute("data-nav") === name); });
   document.body.classList.remove("nav-open");
@@ -1371,8 +1387,7 @@ function render() {
   var cr = $("clientResultCount"); if (cr) cr.textContent = list.length + " of " + state.sites.length + " websites";
   var cp = $("countPill"); if (cp) cp.textContent = list.length === 1 ? "1 Website" : list.length + " Websites";
   var ccp = $("clientCountPill"); if (ccp) ccp.textContent = list.length === 1 ? "1 Website" : list.length + " Websites";
-  var up = $("unsavedPill"); if (up) up.hidden = !dirty;
-  var up2 = $("unsavedPillClient"); if (up2) up2.hidden = !dirty;
+  var up = $("unsavedPillSide"); if (up) up.hidden = !dirty;
   $("sheetView").value = sheetView;
   var cvw = sheetView === "client";
   document.body.classList.toggle("client-view", cvw);
@@ -1461,7 +1476,7 @@ function fillDrawer() { DRAWER_MAP.forEach(function (m) { var d = $(m[0]), s = $
 function syncDrawer() { var ds = $("drawerSearch"); if (ds && document.activeElement !== ds) ds.value = filters.q; DRAWER_MAP.forEach(function (m) { var d = $(m[0]); if (d) d.value = filters[m[2]]; }); SHEET_FILTERS.forEach(f => { var d = $("s-" + f[0]); if (d) d.value = filters.sheet[f[0]] || "all"; }); }
 function openDrawer() { fillDrawer(); syncDrawer(); $("filterDrawer").classList.add("open"); $("drawerOverlay").hidden = false; }
 function closeDrawer() { $("filterDrawer").classList.remove("open"); if (!$("colsDrawer").classList.contains("open") && !$("smartDrawer").classList.contains("open")) $("drawerOverlay").hidden = true; }
-function closeDrawers() { $("filterDrawer").classList.remove("open"); $("colsDrawer").classList.remove("open"); $("smartDrawer").classList.remove("open"); $("drawerOverlay").hidden = true; }
+function closeDrawers() { $("filterDrawer").classList.remove("open"); $("colsDrawer").classList.remove("open"); $("smartDrawer").classList.remove("open"); closeSmartSide(); $("drawerOverlay").hidden = true; }
 // Columns drawer: staged selection — ticking does not change the table until Apply.
 var colsDrawerView = "all", stagedCols = null;
 function colsDrawerCols() { return colsDrawerView === "client" ? CLIENT_COLUMNS : COLUMNS; }
@@ -1866,8 +1881,7 @@ function wireEvents() {
   on("sortBtn", cycleSort);
   on("sortBtnClient", cycleSort);
   on("filtersBtnClient", openDrawer);
-  on("unsavedPill", function () { toastMsg("Changes are saved on this device only. Download a backup to keep them."); });
-  on("unsavedPillClient", function () { toastMsg("Changes are saved on this device only. Download a backup to keep them."); });
+  on("unsavedPillSide", function () { toastMsg("Changes are saved on this device only. Download a backup to keep them."); });
   on("menuBtn", function () { document.body.classList.toggle("nav-open"); });
   var r0 = presetRange("30d", isoDay(new Date())); dateRange = { preset: "30d", from: r0.from, to: r0.to, compare: "none", lbl: "Last 30 days" };
   if (wireEvents._dateWired) { /* date controls already wired (boot runs again after Reset) */ }
@@ -1903,7 +1917,7 @@ function wireEvents() {
 
   // Top bar: list switcher, Smart Lists, Add Smart List, 3-dot menu, Import, Add Website.
   on("viewTab", function () { showView(sheetView === "client" ? "client" : "all"); });
-  on("smartTab", function () { showView("smartlists"); });
+  on("smartSideClose", closeSmartSide);
   on("addSmartListBtn", openSmartDrawer);
   on("topMoreBtn", function () { var m = $("moreMenu"); m.hidden = !m.hidden; });
   

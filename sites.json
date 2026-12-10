@@ -1,5 +1,5 @@
 {
- "version": "2.2.10",
+ "version": "2.2.11",
  "last_updated": "2026-12-10",
  "last_updated_at": "2026-12-10T11:42:16+05:00",
  "settings": {
@@ -4353,6 +4353,11 @@
    "ts": "2026-12-10T17:35:00+05:00",
    "record": "DR filter",
    "detail": "DR filter options changed to ranges: 2-12, 13-23, 24-34, 35-45, 46-56, 57-67, 68-78, 79-89, 90-100 (plus Not checked). Table DR column still shows the exact DR number."
+  },
+  {
+   "ts": "2026-12-10T17:45:00+05:00",
+   "record": "Layout",
+   "detail": "Removed Unsaved changes pills from All Websites and Client Sheet toolbars; it now shows only once in the left sidebar. Removed Smart Lists tab from the top bar; Smart Lists now open in a right-side drawer. Top right now has only Add Smart List and the three-dot menu."
   }
  ]
 }
