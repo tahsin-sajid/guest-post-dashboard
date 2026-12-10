@@ -828,10 +828,25 @@ function sheetRow(s, client) {
 }
 function sheetRowInternal(s) { return sheetRow(s, false); }
 function sheetRowClient(s) { return sheetRow(s, true); }
+function drRange(dr) {
+  if (dr == null || dr === "") return "Not checked";
+  var n = +dr;
+  if (isNaN(n)) return "Not checked";
+  if (n < 2) return "0-1";
+  if (n <= 12) return "2-12";
+  if (n <= 23) return "13-23";
+  if (n <= 34) return "24-34";
+  if (n <= 45) return "35-45";
+  if (n <= 56) return "46-56";
+  if (n <= 67) return "57-67";
+  if (n <= 78) return "68-78";
+  if (n <= 89) return "79-89";
+  return "90-100";
+}
 function sheetVal(s, key) {
   if (key === "traffic") { var t = sheetTraffic(s); return t == null ? "Not listed" : (t >= 50000 ? "50,000+" : t >= 10000 ? "10,000+" : t >= 5000 ? "5,000+" : t >= 1000 ? "1,000+" : "Under 1,000"); }
-  var v = sheetRow(s, false)[{ language: 4, words: 12, tat: 6, price: 7, sponsored: 14, dr: 1 }[key]];
-  if (key === "dr") return v ? String(v) : "Not checked";
+  if (key === "dr") return drRange(s.dr_ahrefs);
+  var v = sheetRow(s, false)[{ language: 4, words: 12, tat: 6, price: 7, sponsored: 14 }[key]];
   return v || { words: "Not stated", tat: "Not set", sponsored: "No tag" }[key];
 }
 function isoDay(d) { return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); }
@@ -1811,7 +1826,17 @@ function buildSheetFields() {
   SHEET_FILTERS.forEach(f => {
     var sel = $("s-" + f[0]);
     sel.add(new Option("All", "all"));
-    Array.from(new Set(state.sites.map(s => sheetVal(s, f[0])))).sort().forEach(v => sel.add(new Option(v, v)));
+    var vals = Array.from(new Set(state.sites.map(s => sheetVal(s, f[0]))));
+    if (f[0] === "dr") {
+      vals.sort(function (a, b) {
+        var ra = a === "Not checked" ? 999 : parseInt(a, 10);
+        var rb = b === "Not checked" ? 999 : parseInt(b, 10);
+        return ra - rb;
+      });
+    } else {
+      vals.sort();
+    }
+    vals.forEach(v => sel.add(new Option(v, v)));
     sel.addEventListener("change", e => { filters.sheet[f[0]] = e.target.value; page = 1; render(); });
   });
 }
