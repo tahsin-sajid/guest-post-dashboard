@@ -1,0 +1,2069 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#1a2b3c">
+<meta name="description" content="Guest Blogging Outreach Business dashboard: websites, prices, profit, outreach status, link compliance and activity log. Data maintained by Muse.">
+<title>GBOB Dashboard - Guest Blogging Outreach</title>
+<style>
+* { box-sizing: border-box; }
+:root {
+  --ink: #1a2b3c;
+  --muted: #5b6b7c;
+  --line: #dfe5ea;
+  --line-soft: #e9edf1;
+  --grid-line: #e5e7eb;
+  --bg: #ffffff;
+  --surface: #ffffff;
+  --row-hover: #f6f8fa;
+  --green: #0b6e36;
+  --green-bg: #e2f3e8;
+  --amber: #7a5200;
+  --amber-bg: #fff3cf;
+  --red: #9c1f1f;
+  --red-bg: #fdecec;
+  --blue: #2563eb;
+  --blue-bg: #dbeafe;
+  --navy: #17233b;
+  --ghl-bg: #f3f5f7;
+  --grey: #4d5d6d;
+  --grey-bg: #e8edf1;
+  --link: #2563eb;
+  --input-bg: #ffffff;
+  --input-border: #aeb9c4;
+  --shadow: 0 1px 3px rgba(16, 42, 67, .12);
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ink: #e2e8f0;
+    --muted: #a8b6c6;
+    --line: #334155;
+    --line-soft: #263449;
+    --grid-line: #334155;
+    --bg: #0f172a;
+    --surface: #16213a;
+    --surface-alt: #1b2947;
+    --row-hover: #1e293b;
+    --ghl-bg: #0f172a;
+    --link: #8ab4ff;
+    --input-bg: #0f172a;
+    --input-border: #475569;
+    --shadow: 0 1px 3px rgba(0, 0, 0, .5);
+  }
+}
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans", Helvetica, Arial, sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+  font-size: 15px;
+  line-height: 1.5;
+}
+a { color: var(--link); }
+:focus-visible { outline: 3px solid var(--link); outline-offset: 2px; }
+.wrap { max-width: none; margin: 0 auto; padding: 0 20px; }
+header p { margin: 4px 0; color: var(--muted); font-size: 14px; }
+h2 { font-size: 18px; margin: 0 0 10px; }
+/* Summary cards */
+.cards-summary {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+  padding: 16px 0 4px;
+}
+.summary-card {
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--surface);
+  box-shadow: var(--shadow);
+  padding: 14px 16px;
+}
+.summary-card .label { font-size: 13px; color: var(--muted); font-weight: 700; text-transform: uppercase; letter-spacing: .04em; }
+.summary-card .value { font-size: 28px; font-weight: 800; line-height: 1.2; margin-top: 2px; }
+.summary-card .value.neg { color: var(--red); }
+@media (min-width: 600px) { .cards-summary { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 1000px) { .cards-summary { grid-template-columns: repeat(3, 1fr); } }
+@media (min-width: 1300px) { .cards-summary { grid-template-columns: repeat(6, 1fr); } }
+/* Due strip */
+.due-strip {
+  margin-top: 12px;
+  padding: 10px 12px;
+  border-radius: 6px;
+  font-size: 14px;
+  background: var(--grey-bg);
+  color: var(--ink);
+}
+.due-strip.overdue { background: var(--red-bg); color: var(--red); font-weight: 700; }
+.due-strip.due-today { background: var(--amber-bg); color: var(--amber); font-weight: 700; }
+/* Settings panel */
+details.settings { border: 1px solid var(--line); border-radius: 6px; background: var(--surface); padding: 12px 16px; margin-top: 12px; }
+details.settings summary { cursor: pointer; font-size: 16px; font-weight: 800; min-height: 44px; display: flex; align-items: center; }
+details.settings summary:focus-visible { outline: 3px solid var(--link); outline-offset: 2px; }
+.settings-note { font-size: 13px; color: var(--muted); margin: 4px 0 12px; }
+.settings-grid { display: grid; grid-template-columns: 1fr; gap: 12px; }
+@media (min-width: 700px) { .settings-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 1100px) { .settings-grid { grid-template-columns: repeat(3, 1fr); } }
+.toggle-row { display: flex; align-items: center; gap: 10px; min-height: 44px; font-size: 14px; font-weight: 700; }
+.toggle-row input[type="checkbox"] { width: 22px; height: 22px; accent-color: var(--link); }
+.settings-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+/* Buttons */
+.btn {
+  min-height: 44px;
+  min-width: 44px;
+  padding: 10px 14px;
+  font-size: 14px;
+  font-weight: 700;
+  border-radius: 6px;
+  border: 1px solid var(--input-border);
+  background: var(--surface);
+  color: var(--ink);
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+.btn:hover { background: var(--row-hover); }
+.btn-primary { background: #2563eb; border-color: #2563eb; color: #fff; }
+.btn-primary:hover { background: #1d4ed8; opacity: 1; }
+.result-line { font-size: 13px; color: var(--muted); padding: 10px 0 0; margin: 0; }
+.result-line b { color: var(--ink); }
+/* Table (desktop) */
+.table-wrap { overflow-x: auto; margin-top: 8px; }
+table { border-collapse: collapse; width: 100%; min-width: 1650px; font-size: 13.5px; }
+thead th {
+  position: sticky;
+  top: 0;
+  background: var(--surface);
+  text-align: left;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: .05em;
+  color: var(--muted);
+  padding: 8px 10px;
+  border: 1px solid var(--grid-line);
+  white-space: nowrap;
+  z-index: 5;
+}
+tbody td {
+  padding: 10px;
+  border: 1px solid var(--grid-line);
+  vertical-align: top;
+  overflow-wrap: anywhere;
+}
+tbody tr:hover { background: var(--row-hover); }
+td input[type="number"], td input[type="text"], td input[type="date"], td select {
+  min-height: 44px;
+  font-size: 14px;
+  padding: 8px 10px;
+  border: 1px solid var(--input-border);
+  border-radius: 6px;
+  background: var(--input-bg);
+  color: var(--ink);
+  width: 100%;
+}
+td input[type="number"] { width: 110px; }
+td input[type="date"] { width: 150px; }
+td select { width: 150px; }
+td input[type="text"] { width: 170px; }
+td .money { font-weight: 700; white-space: nowrap; }
+td .money.neg, .summary-card .value.neg { color: var(--red); }
+.badge {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 1px 6px;
+  border-radius: 4px;
+  margin-left: 4px;
+  white-space: nowrap;
+}
+.muted { color: var(--muted); }
+.empty-row td { text-align: center; padding: 28px 12px; font-size: 15px; color: var(--muted); }
+/* Phones use the scrollable table (.table-wrap has overflow-x: auto). Cards removed 2026-12-09 for payload. */
+/* Activity log */
+.log-list { list-style: none; margin: 0; padding: 0; font-size: 13.5px; }
+.log-list li { padding: 8px 0; border-bottom: 1px solid var(--line-soft); }
+/* Backup + report */
+.backup-box, .report-box {
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--surface);
+  padding: 14px 16px;
+  margin-top: 10px;
+}
+.backup-box p, .report-box p { margin: 6px 0; font-size: 14px; }
+.backup-box .row, .report-box .row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+/* Detail dialog groups */
+.detail-groups h3 { font-size: 15px; margin: 16px 0 6px; border-bottom: 1px solid var(--line-soft); padding-bottom: 4px; }
+.detail-groups dl { margin: 0; display: grid; grid-template-columns: 190px 1fr; gap: 4px 14px; font-size: 13.5px; }
+.detail-groups dt { font-weight: 700; color: var(--muted); font-size: 12px; text-transform: uppercase; letter-spacing: .04em; }
+.detail-groups dd { margin: 0; overflow-wrap: anywhere; }
+@media (max-width: 600px) { .detail-groups dl { grid-template-columns: 1fr; gap: 2px; } .detail-groups dt { margin-top: 8px; } }
+/* Dialog */
+dialog {
+  margin: auto;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface);
+  color: var(--ink);
+  padding: 20px;
+  max-width: 640px;
+  width: calc(100vw - 32px);
+  box-shadow: var(--shadow);
+}
+dialog::backdrop { background: rgba(0, 0, 0, .45); }
+.form-grid { display: grid; grid-template-columns: 1fr; gap: 12px; }
+.form-grid label { font-size: 13px; font-weight: 700; display: block; margin-bottom: 4px; }
+.form-grid input, .form-grid select, .form-grid textarea {
+  width: 100%;
+  min-height: 44px;
+  font-size: 14px;
+  padding: 8px 10px;
+  border: 1px solid var(--input-border);
+  border-radius: 6px;
+  background: var(--input-bg);
+  color: var(--ink);
+}
+.form-grid textarea { min-height: 88px; resize: vertical; }
+.form-grid .hint { font-size: 12px; color: var(--muted); font-weight: 400; }
+.form-error { color: var(--red); font-size: 13px; font-weight: 700; }
+.dialog-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+fieldset { border: 1px solid var(--line); border-radius: 6px; padding: 12px; margin: 0 0 12px; }
+fieldset legend { font-weight: 800; font-size: 14px; padding: 0 6px; }
+.status-line { font-size: 14px; margin-top: 10px; }
+.status-line.ok { color: var(--green); font-weight: 700; }
+.status-line.err { color: var(--red); font-weight: 700; }
+footer { padding: 20px 0 40px; color: var(--muted); font-size: 13px; }
+footer p { margin: 6px 0; }
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; animation: none !important; }
+}
+@media print {
+  header, .actions-bar, .toolbar, details.settings, .table-wrap, .log-list, .backup-box, footer, dialog { display: none !important; }
+  section { border-bottom: none; }
+  #reportSection { display: block !important; }
+}
+.b-green { background: var(--green-bg); color: var(--green); }
+.b-amber { background: var(--amber-bg); color: var(--amber); }
+.b-red { background: var(--red-bg); color: var(--red); }
+.b-neutral { background: var(--grey-bg); color: var(--grey); }
+.cell-input { width: 100%; min-height: 44px; box-sizing: border-box; font: inherit; padding: 8px; border: 1px solid var(--input-border); border-radius: 6px; background: var(--input-bg); color: var(--ink); }
+.cell-input.money { text-align: right; }
+.sort-btn { all: unset; cursor: pointer; font-weight: 800; min-height: 44px; display: inline-flex; align-items: center; }
+.sort-btn:focus-visible { outline: 3px solid var(--link); outline-offset: 2px; }
+.btn-small { min-height: 44px; padding: 8px 12px; }
+.detail-summary { margin-bottom: 12px; }
+.detail-summary p { margin: 8px 0 0; }
+.toast { position: fixed; left: 50%; bottom: 20px; transform: translateX(-50%); background: var(--ink); color: var(--bg); padding: 12px 18px; border-radius: 8px; font-weight: 700; z-index: 100; max-width: 90vw; box-shadow: var(--shadow); }
+.toggle-row { display: flex; gap: 18px; flex-wrap: wrap; margin: 12px 0; }
+.toggle-row label { display: flex; align-items: center; gap: 8px; font-weight: 600; min-height: 44px; cursor: pointer; }
+.toggle-row input { width: 20px; height: 20px; }
+
+/* GHL shell */
+body { background: var(--ghl-bg); }
+.app { display: flex; min-height: 100vh; }
+.shell { flex: 1; min-width: 0; }
+.side { flex: 0 0 232px; background: var(--navy); color: #e2e8f0; padding: 14px 10px; position: sticky; top: 0; height: 100vh; overflow-y: auto; }
+.side .logo { display: flex; gap: 10px; align-items: center; padding: 4px 8px 12px; font-weight: 800; color: #fff; font-size: 15px; }
+.side .logo .mark { width: 34px; height: 34px; flex: none; border-radius: 8px; background: #2563eb; color: #fff; display: flex; align-items: center; justify-content: center; font-size: 14px; }
+.side .acct { margin: 0 4px 10px; padding: 8px 10px; border: 1px solid #334155; border-radius: 8px; font-size: 13px; font-weight: 700; }
+.sn { display: flex; gap: 10px; align-items: center; padding: 10px; border-radius: 8px; color: #cbd5e1; text-decoration: none; font-size: 14px; font-weight: 600; min-height: 44px; }
+.sn .ic { width: 20px; text-align: center; color: #94a3b8; }
+.sn:hover { background: #1e293b; color: #fff; }
+.sn.active { background: #0f172a; color: #fff; }
+.sn.active .ic { color: #fff; }
+.topbar { background: var(--surface); border-bottom: 1px solid var(--line); padding: 12px 0 0; }
+.topbar h1 { font-size: 22px; }
+.topbar { position: relative; }
+.topbar-row { display: flex; gap: 8px; align-items: center; padding: 14px 2px 10px; flex-wrap: wrap; }
+.topbar-item { all: unset; box-sizing: border-box; cursor: pointer; padding: 0 12px; font-size: 14px; font-weight: 700; color: var(--muted); border-bottom: 2px solid transparent; height: 44px; display: inline-flex; align-items: center; justify-content: center; }
+.topbar-item.active { color: #2563eb; border-bottom-color: #2563eb; }
+.topbar .more-menu { top: calc(100% + 4px); right: 20px; }
+.smart-list-row { display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 10px 12px; border-bottom: 1px solid var(--line-soft); font-size: 14px; }
+.smart-list-row .smart-name { flex: 1; min-width: 0; font-weight: 700; cursor: pointer; background: none; border: 0; text-align: left; font: inherit; color: var(--ink); padding: 0; }
+.smart-list-row .smart-meta { color: var(--muted); white-space: nowrap; }
+.smart-list-row .btn { min-height: 44px; }
+.tab.active { color: #2563eb; border-bottom-color: #2563eb; }
+#menuBtn { display: none; }
+section { border-bottom: none; padding: 12px 0; }
+.ghl-bar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 10px 12px; margin: 12px 0 0; position: relative; }
+.count-pill, .unsaved-pill { font-size: 13px; font-weight: 700; padding: 8px 12px; border-radius: 6px; white-space: nowrap; height: 44px; display: inline-flex; align-items: center; box-sizing: border-box; }
+.count-pill { background: #2563eb; color: #fff; }
+.unsaved-pill { background: var(--amber-bg); color: var(--amber); }
+.ghl-bar #colsBtn, .ghl-bar #colsBtnClient { margin-left: auto; }
+.ctl { min-height: 44px; height: 44px; font-size: 14px; padding: 8px 10px; border: 1px solid var(--input-border); border-radius: 6px; background: var(--input-bg); color: var(--ink); }
+.ghl-search { width: 300px; flex: 0 0 300px; margin-left: auto; }
+.more-menu { position: absolute; right: 12px; top: 56px; z-index: 60; background: var(--surface); border: 1px solid var(--line); border-radius: 6px; box-shadow: var(--shadow); min-width: 220px; padding: 6px; }
+.more-menu button { display: block; width: 100%; text-align: left; background: none; border: 0; padding: 10px 12px; font: inherit; font-size: 14px; color: var(--ink); cursor: pointer; border-radius: 6px; min-height: 44px; }
+.table-wrap { background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 0 8px; }
+.drawer-overlay { position: fixed; inset: 0; background: rgba(0, 0, 0, .35); z-index: 70; }
+.drawer { position: fixed; top: 0; right: 0; bottom: 0; width: min(420px, 92vw); background: var(--surface); color: var(--ink); z-index: 80; box-shadow: var(--shadow); transform: translateX(102%); transition: transform .2s; display: flex; flex-direction: column; border-top-left-radius: 12px; border-bottom-left-radius: 12px; }
+.col-row { display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 4px; border-bottom: 1px solid var(--line-soft); font-size: 14px; }
+.col-row input[type="checkbox"] { width: 22px; height: 22px; flex: none; accent-color: var(--link); }
+.col-row .col-row-name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.col-row .col-remove { border: 0; background: none; color: var(--muted); cursor: pointer; font-size: 16px; padding: 8px; min-height: 44px; min-width: 44px; border-radius: 6px; }
+.col-row .col-remove:hover { color: var(--danger, #dc2626); background: var(--row-hover); }
+.cols-actions { justify-content: space-between; align-items: center; }
+.cols-actions-right { display: flex; gap: 8px; }
+.linklike { background: none; border: 0; color: var(--link); font: inherit; font-size: 14px; font-weight: 700; cursor: pointer; padding: 10px 4px; min-height: 44px; border-radius: 6px; }
+#colsCustomForm { margin-top: 12px; }
+.drawer.open { transform: none; }
+.drawer-head { display: flex; align-items: center; justify-content: space-between; padding: 14px 16px; border-bottom: 1px solid var(--line); }
+.drawer-head h2 { margin: 0; }
+.drawer-body { padding: 14px 16px; overflow-y: auto; }
+.drawer-field { margin-bottom: 10px; }
+.drawer-field label { display: block; font-size: 13px; font-weight: 700; margin-bottom: 4px; }
+.drawer-field input, .drawer-field select { width: 100%; }
+.drawer-actions { display: flex; gap: 8px; padding: 14px 16px; border-top: 1px solid var(--line); }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+@media (max-width: 900px) {
+  .side { position: fixed; left: 0; z-index: 90; transform: translateX(-102%); transition: transform .2s; }
+  body.nav-open .side { transform: none; }
+  #menuBtn { display: inline-flex; }
+  .ghl-search { width: 100%; }
+}
+@media print { .side, .drawer, .drawer-overlay, .ghl-bar, #menuBtn { display: none !important; } }
+body.client-view #settingsSection, body.client-view #logSection, body.client-view #backupSection { display: none; }
+body.client-view .sn[data-nav="log"], body.client-view .sn[data-nav="backup"], body.client-view .sn[data-nav="settings"], body.client-view .sn[data-nav="followups"] { display: none; }
+
+.list-card{background:var(--surface);border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.list-card .ghl-bar{border:0;border-bottom:1px solid var(--line);border-radius:0;margin:0}
+.list-card .table-wrap{border:0;border-radius:0;padding:0 12px}
+.sort-active{color:#2563eb!important;border-color:#2563eb!important;background:var(--blue-bg)!important}
+.unsaved-pill{cursor:pointer}
+.result-line{display:none}
+tbody td{vertical-align:middle;padding:8px 10px}
+thead th{overflow:hidden;text-overflow:ellipsis}
+.sort-btn{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.table-wrap table{table-layout:fixed}
+.table-wrap th,.table-wrap td{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.table-wrap td.wrap{white-space:normal}
+.col-menu-btn{border:0;background:none;color:var(--muted);cursor:pointer;font-size:11px;padding:2px 4px;border-radius:4px;vertical-align:middle}
+th:hover .col-menu-btn,.col-menu-btn:focus-visible{color:var(--ink);background:var(--row-hover)}
+.col-resize{position:absolute;right:0;top:0;bottom:0;width:10px;cursor:col-resize;opacity:.4;touch-action:none}
+th:hover .col-resize{opacity:1;background:var(--link)}
+th.frozen,td.frozen{position:sticky;background:var(--surface);z-index:2}
+th.frozen{top:0;z-index:6}
+body.resizing{user-select:none;cursor:col-resize}
+.col-menu{position:fixed;z-index:80;min-width:210px;background:var(--surface);border:1px solid var(--line);border-radius:6px;box-shadow:var(--shadow);padding:6px}
+.col-menu .col-menu-title{font-weight:700;font-size:13px;padding:8px 12px;color:var(--muted)}
+.col-menu button{display:block;width:100%;text-align:left;background:none;border:0;padding:9px 12px;font:inherit;font-size:14px;color:var(--ink);cursor:pointer;border-radius:6px;min-height:44px}
+.col-menu button:hover{background:var(--row-hover)}
+.col-menu label{display:flex;gap:8px;align-items:center;padding:8px 12px;font-size:14px}
+.col-menu input[type=number]{width:84px}
+.avatar{display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:50%;color:#fff;font-size:12px;font-weight:800;flex:none;margin-right:8px}
+.site-cell{display:flex;align-items:center;min-width:0}
+.site-cell a{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.table-footer{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 14px;border-top:1px solid var(--grid-line);font-size:14px;color:var(--muted)}
+.table-footer .page-right{display:flex;gap:8px;align-items:center}
+.table-footer .btn{min-height:36px;padding:6px 12px}
+.table-footer .page-num.active{color:#2563eb;border-color:#2563eb;font-weight:800}
+.table-footer .page-size{width:auto;min-height:36px;height:36px}
+input.row-check,input.row-check-all{width:18px;height:18px;accent-color:var(--link);cursor:pointer}
+.dash-wrap{position:relative}
+.dash-bar{position:relative;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;padding:12px 0 4px}
+.dash-left,.dash-right{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.dash-sel{width:auto}
+.dash-bar .more-menu{top:52px;right:0}
+.range-note{font-size:13px;color:var(--muted);margin:2px 0 8px}
+.date-pop{position:absolute;right:0;top:64px;z-index:40;background:var(--surface);border:1px solid var(--line);border-radius:10px;box-shadow:var(--shadow);padding:16px;max-width:calc(100vw - 32px)}
+.date-pop:not([hidden]){display:flex}
+.cal-wrap{display:flex;gap:20px}
+.cal{min-width:248px}
+.cal-head{display:flex;align-items:center;justify-content:space-between;font-weight:800;padding:2px 0 6px}
+.cal-head button{all:unset;cursor:pointer;padding:6px 9px;min-width:30px;text-align:center;border-radius:6px}
+.cal-head button:hover{background:var(--row-hover)}
+.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:2px;text-align:center;font-size:13px}
+.cal-grid .wd{font-weight:700;color:var(--muted);padding:4px 0}
+.cal-grid button{all:unset;cursor:pointer;padding:6px 0;border-radius:6px}
+.cal-grid button:hover{background:var(--row-hover)}
+.cal-grid button.dim{color:var(--muted);opacity:.55}
+.cal-grid button.in{background:var(--blue-bg)}
+.cal-grid button.sel{outline:2px solid var(--link);font-weight:800}
+.cal-grid button.today{box-shadow:inset 0 0 0 1px var(--link)}
+.cal-side{width:232px;flex:none;border-left:1px solid var(--line);padding-left:16px;display:flex;flex-direction:column;gap:8px}
+.cal-side h3{margin:0;font-size:15px}
+.cal-side label{font-size:12px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+.cal-dates{display:flex;gap:8px}
+.cal-dates>div{flex:1;min-width:0}
+.cal-dates input{width:100%}
+.cal-actions{display:flex;gap:8px;justify-content:flex-end;margin-top:6px}
+@media (max-width:820px){.date-pop{flex-direction:column;position:fixed;left:8px;right:8px;top:70px;max-height:calc(100vh - 90px);overflow:auto}.cal-wrap{flex-direction:column}.cal-side{border-left:none;padding-left:0;width:auto}}
+</style>
+</head>
+<body>
+<div class="app">
+<nav class="side" id="sideNav" aria-label="Dashboard sections">
+<div class="logo"><span class="mark">GB</span>Guest Blogging</div>
+<div class="acct">Tahsin Sajid's Account</div>
+<a class="sn" href="#" data-nav="dashboard"><span class="ic">&#8962;</span>Dashboard</a>
+<a class="sn active" href="#" data-nav="all"><span class="ic">&#9783;</span>All Websites</a>
+<a class="sn" href="#" data-nav="client"><span class="ic">&#9783;</span>Client Sheet</a>
+<a class="sn" href="#" data-nav="followups"><span class="ic">&#9873;</span>Follow-ups</a>
+<a class="sn" href="#" data-nav="report"><span class="ic">&#9782;</span>Reports</a>
+<a class="sn" href="#" data-nav="log"><span class="ic">&#9776;</span>Activity Log</a>
+<a class="sn" href="#" data-nav="backup"><span class="ic">&#10515;</span>Backup</a>
+<a class="sn" href="#" data-nav="settings"><span class="ic">&#9881;</span>Settings</a>
+</nav>
+<div class="shell">
+<header class="topbar">
+  <div class="wrap">
+    <div class="topbar-row">
+      <button type="button" class="btn icon-btn" id="menuBtn" aria-label="Open menu">&#9776;</button>
+      <button type="button" class="topbar-item" id="viewTab">All Websites</button>
+      <button type="button" class="topbar-item" id="smartTab">Smart Lists</button>
+      <button type="button" class="btn btn-primary" id="addSmartListBtn">+ Add Smart List</button>
+      <button type="button" class="btn icon-btn" id="topMoreBtn" aria-label="More actions" aria-haspopup="true" aria-expanded="false">&#8942;</button>
+      <div class="more-menu" id="moreMenu" hidden></div>
+    </div>
+  </div>
+</header>
+<main class="wrap">
+  <section aria-label="Summary" id="summarySection" style="border-bottom:none;padding-bottom:0;">
+    <div class="dash-wrap" id="dashWrap">
+      <div class="dash-bar" id="dashBar">
+        <div class="dash-left">
+          <label class="sr" for="dashViewSel">Dashboard view</label>
+          <select class="ctl dash-sel" id="dashViewSel"><option value="dashboard">Dashboard</option><option value="all">All Websites</option><option value="client">Client Sheet</option><option value="report">Reports</option></select>
+        </div>
+        <div class="dash-right">
+          <button type="button" class="btn icon-btn" id="dashRefresh" aria-label="Refresh dashboard">&#8635;</button>
+          <button type="button" class="btn" id="dateRangeBtn" aria-haspopup="true" aria-expanded="false">Last 30 days &#9662;</button>
+          <button type="button" class="btn icon-btn" id="dashShare" aria-label="Share dashboard">&#10148;</button>
+          <button type="button" class="btn icon-btn" id="dashMoreBtn" aria-label="More actions" aria-haspopup="true" aria-expanded="false">&#8942;</button>
+          <div class="more-menu" id="dashMoreMenu" hidden></div>
+        </div>
+      </div>
+      <p class="range-note" id="rangeNote" role="status"></p>
+      <div class="date-pop" id="datePop" hidden>
+        <div class="cal-wrap"><div class="cal" id="calA"></div><div class="cal" id="calB"></div></div>
+        <div class="cal-side">
+          <h3>Select date range</h3>
+          <label class="sr" for="presetSel">Preset date range</label>
+          <select class="ctl" id="presetSel"><option value="7d">Last 7 days</option><option value="30d" selected>Last 30 days</option><option value="90d">Last 90 days</option><option value="month">This month</option><option value="lastmonth">Last month</option><option value="custom">Custom</option></select>
+          <div class="cal-dates">
+            <div><label for="fromInput">From</label><input type="date" class="ctl" id="fromInput"></div>
+            <div><label for="toInput">To</label><input type="date" class="ctl" id="toInput"></div>
+          </div>
+          <label for="compareSel">Comparison date range</label>
+          <select class="ctl" id="compareSel"><option value="none">No comparison</option><option value="prev">Previous period</option></select>
+          <p class="status-line err" id="dateErr" role="alert" hidden></p>
+          <div class="cal-actions"><button type="button" class="btn" id="dateCancel">Cancel</button><button type="button" class="btn btn-primary" id="dateApply">Apply</button></div>
+        </div>
+      </div>
+    </div>
+    <div class="cards-summary" id="summaryCards" aria-live="polite"></div>
+    <div class="due-strip" id="dueStrip" role="status"></div>
+  </section>
+
+  <section aria-label="Settings" id="settingsSection" style="border-bottom:none;padding-bottom:0;">
+    <details class="settings" id="settingsPanel">
+      <summary>Settings: quality checks and link rules</summary>
+      <p class="settings-note">These limits decide Meets, Below or Not Checked. Changes re-check every site.</p>
+      <div class="settings-grid" id="settingsGrid"></div>
+      <div class="toggle-row">
+        <label><input type="checkbox" id="acceptSponsored"> Accept Sponsored tier links</label>
+        <label><input type="checkbox" id="acceptNofollow"> Accept No-Follow tier links</label>
+      </div>
+      <div class="settings-actions">
+        <button type="button" class="btn" id="resetSettingsBtn">Reset to defaults</button>
+      </div>
+      <p class="status-line" id="settingsStatus" role="status"></p>
+    </details>
+  </section>
+
+  <section aria-label="All websites" id="allSection">
+    <div class="list-card">
+      <div class="ghl-bar">
+        <button type="button" class="btn" id="filtersBtn">Filters</button>
+        <button type="button" class="btn" id="sortBtn">Sort</button>
+        <span class="count-pill" id="countPill">20 Websites</span>
+        <span class="unsaved-pill" id="unsavedPill" hidden>Unsaved changes &#9662;</span>
+        <button type="button" class="btn" id="colsBtn">Columns</button>
+        <label class="sr" for="search">Search websites</label>
+        <input type="search" class="ghl-search ctl" id="search" placeholder="Search websites" autocomplete="off">
+      </div>
+<div id="filterStore" hidden></div>
+      <button type="button" id="clearFilters" hidden>Clear filters</button>
+      <p class="result-line"><span id="resultCount" role="status"></span></p>
+<div class="table-wrap" id="tableWrap">
+      <table>
+        <colgroup id="colGroup"></colgroup>
+        <thead>
+          <tr id="headRow"></tr>
+        </thead>
+        <tbody id="rows">
+          <tr class="empty-row"><td colspan="13">Loading the dashboard...</td></tr>
+        </tbody>
+      </table>
+    </div>
+<div class="table-footer"><span class="page-label">Page 1 of 1</span><span class="page-right"><select class="ctl page-size" aria-label="Rows per page"><option value="10">10</option><option value="20" selected>20</option><option value="50">50</option></select><button type="button" class="btn page-prev" disabled>Prev</button><button type="button" class="btn page-num active">1</button><button type="button" class="btn page-next" disabled>Next</button></span></div>
+    </div>
+  </section>
+
+  <section aria-label="Client sheet" id="clientSection" hidden>
+    <div class="list-card">
+      <div class="ghl-bar">
+        <button type="button" class="btn" id="filtersBtnClient">Filters</button>
+        <button type="button" class="btn" id="sortBtnClient">Sort</button>
+        <span class="count-pill" id="clientCountPill">20 Websites</span>
+        <span class="unsaved-pill" id="unsavedPillClient" hidden>Unsaved changes &#9662;</span>
+        <button type="button" class="btn" id="colsBtnClient">Columns</button>
+        <label class="sr" for="clientSearch">Search client sites</label>
+        <input type="search" class="ghl-search ctl" id="clientSearch" placeholder="Search client sites" autocomplete="off">
+      </div>
+      <p class="result-line"><span id="clientResultCount" role="status"></span></p>
+<div class="table-wrap">
+      <table>
+        <colgroup id="clientColGroup"></colgroup>
+        <thead><tr id="clientHeadRow"></tr></thead>
+        <tbody id="clientRows"><tr class="empty-row"><td colspan="15">Loading the dashboard...</td></tr></tbody>
+      </table>
+    </div>
+<div class="table-footer"><span class="page-label">Page 1 of 1</span><span class="page-right"><select class="ctl page-size" aria-label="Rows per page"><option value="10">10</option><option value="20" selected>20</option><option value="50">50</option></select><button type="button" class="btn page-prev" disabled>Prev</button><button type="button" class="btn page-num active">1</button><button type="button" class="btn page-next" disabled>Next</button></span></div>
+    </div>
+  </section>
+
+  <section aria-label="Smart lists" id="smartSection" hidden>
+    <h2>Smart Lists</h2>
+    <p style="color:var(--muted);font-size:14px;margin:0 0 8px;">Saved filter sets. Click a list to apply its filters live to the table.</p>
+    <div class="row" style="margin:0 0 12px;"><button type="button" class="btn btn-primary" id="newSmartListBtn">+ New Smart List</button></div>
+    <div class="list-card"><div id="smartListRows"></div></div>
+  </section>
+
+  <section aria-label="Follow-ups" id="followupsSection" hidden>
+    <h2>Follow-ups</h2>
+    <p style="color:var(--muted);font-size:14px;margin:0 0 8px;">Websites with a follow-up date, soonest first.</p>
+    <div id="followList"></div>
+  </section>
+
+
+  <section aria-label="Report" id="reportSection" hidden>
+    <h2>Report</h2>
+    <div class="report-box" id="reportBox"></div>
+    <div class="row" style="margin-top:12px;"><button type="button" class="btn" id="printReport">Print Report</button></div>
+  </section>
+
+  <section aria-label="Activity log" id="logSection">
+    <h2>Activity Log</h2>
+    <p style="color:var(--muted);font-size:14px;margin:0 0 8px;">Every change, with the date, website, field, old value and new value.</p>
+    <ul class="log-list" id="logList"></ul>
+    <p class="muted" style="font-size:13px;" id="logCount"></p>
+  </section>
+
+  <section aria-label="Backup" id="backupSection">
+    <h2>Backup</h2>
+    <div class="backup-box">
+      <p><b>Download a backup</b> JSON of all the data. Keep it safe; restore it here later.</p>
+      <p><b>Before v2.0.0</b> (9 Dec 2026): snapshots <code>sites-backup-2026-12-09.json</code> and <code>sites-backup-2026-12-09-v2.json</code> are kept, not served here.</p>
+      <p class="muted">Changes on this page are saved on this device only. To make them permanent for everyone, tell Muse. If Muse updates the dashboard, the newest shared version replaces the copy on this device.</p>
+      <div class="row">
+        <button type="button" class="btn" id="backupBtn">Download Backup JSON</button>
+        <button type="button" class="btn" id="resetBtn">Reset to Shared Data</button>
+      </div>
+      <p class="status-line" id="backupStatus" role="status"></p>
+    </div>
+  </section>
+</main>
+<footer>
+  <div class="wrap">
+    <p id="footVersion"><b>Version 2.0.0</b> <span id="footUpdated"></span></p>
+    <p><b>Sources:</b> every Write for Us page was read on 8 December 2026.</p>
+    <p><b>Warnings:</b> Cubbbix: sponsored only, not dofollow. HackerNoon links: rel=ugc. zPlatform shows no price. Usermaven has no guest-post email.</p>
+    <p>Maintained by Muse for Tahsin Sajid.</p>
+  </div>
+</footer>
+</div>
+</div>
+
+
+
+<dialog id="detailDialog" aria-labelledby="detailTitle">
+  <h2 id="detailTitle">Website details</h2>
+  <div class="detail-groups" id="detailBody"></div>
+  <div class="dialog-actions">
+    <button type="button" class="btn btn-primary" id="detailClose">Close</button>
+  </div>
+</dialog>
+
+<script>
+// ==PURE-START==
+// Pure logic: no document, window, localStorage or network access here.
+// The Node self-test loads exactly this block and checks it.
+var NICHES = ["Business & Entrepreneurship", "Finance/Investing/Personal Finance", "Legal & Law Firms", "B2B", "SaaS & Enterprise Tech"];
+var OUTREACH = ["New Lead", "Email Sent", "Replied", "Negotiating", "Deal Finalized", "Rejected"];
+var QUALITY = ["Verified", "Pending", "Rejected", "Flagged"];
+var LINK_TYPES = ["Do-Follow", "Sponsored", "No-Follow", "Temporary", "Not Checked"];
+var RISKS = ["Low", "Medium", "High"];
+var CRITERIA = ["Meets", "Below", "Not Checked"];
+var STATUS_MAP = {
+  "Not contacted": "New Lead",
+  "First email sent": "Email Sent",
+  "Follow-up due": "Email Sent",
+  "Follow-up sent": "Email Sent",
+  "Reply received": "Negotiating",
+  "Price quoted": "Negotiating",
+  "Accepted": "Deal Finalized",
+  "Rejected": "Rejected",
+  "Published": "Deal Finalized",
+  "Bounced": "Rejected",
+  "Do not contact": "Rejected"
+};
+var DEFAULT_SETTINGS = {
+  min_da_dr: 30, ideal_da_dr: 45,
+  min_traffic: 1000, ideal_traffic: 5000,
+  max_spam_score: 5, ideal_spam_score: 2,
+  min_tier1_pct: 50,
+  min_referring_domains: 100,
+  min_domain_age_years: 2,
+  max_traffic_drop_pct: 30,
+  max_external_links: 3,
+  max_inactive_months: 3,
+  accept_sponsored: true,
+  accept_nofollow: true
+};
+var RISK_RULE = "High: Temporary or undisclosed Do-Follow. Medium: type/disclosure Not Checked. Low: No-Follow or disclosed Do-Follow/Sponsored.";
+var CRITERIA_RULE = "Only checks with a real value run. Meets: all pass (at least one ran). Below: any fails. Not Checked: none ran.";
+
+function esc(s) {
+  return String(s == null ? "" : s)
+    .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+}
+function fmtMoney(n) {
+  if (n == null || n === "" || isNaN(+n)) return "";
+  return new Intl.NumberFormat("en-US", { style: "currency", currency: "USD", maximumFractionDigits: 0 }).format(+n);
+}
+function fmtNum(n) {
+  if (n == null || n === "" || isNaN(+n)) return "";
+  return new Intl.NumberFormat("en-US").format(+n);
+}
+function fmtDate(iso) {
+  if (!iso) return "";
+  var d = new Date(String(iso).length === 10 ? iso + "T00:00:00" : iso);
+  if (isNaN(d.getTime())) return String(iso);
+  return d.toLocaleDateString(undefined, { day: "numeric", month: "short", year: "numeric" });
+}
+function fmtDateTime(iso) {
+  if (!iso) return "";
+  var d = new Date(iso);
+  if (isNaN(d.getTime())) return String(iso);
+  return d.toLocaleString(undefined, { day: "numeric", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit" });
+}
+function computeProfit(s) {
+  if (s.vendor_price == null || s.client_price == null || s.vendor_price === "" || s.client_price === "") return null;
+  var v = +s.vendor_price, c = +s.client_price;
+  if (isNaN(v) || isNaN(c)) return null;
+  return c - v;
+}
+function computeRisk(linkType, disclosure) {
+  if (linkType === "Temporary") return "High";
+  if (linkType === "Do-Follow" && disclosure === "No") return "High";
+  if (linkType === "Not Checked") return "Medium";
+  if (linkType === "Do-Follow" && disclosure === "Not Checked") return "Medium";
+  if (linkType === "Sponsored" && disclosure === "Not Checked") return "Medium";
+  return "Low";
+}
+function computeCriteria(s, settings, today) {
+  var failed = [];
+  var checked = 0;
+  function check(name, hasValue, ok) {
+    if (!hasValue) return;
+    checked += 1;
+    if (!ok) failed.push(name);
+  }
+  var st = settings || DEFAULT_SETTINGS;
+  var da = s.da_moz, dr = s.dr_ahrefs;
+  check("Authority (DA/DR)", da != null || dr != null,
+    (da != null && da >= st.min_da_dr) || (dr != null && dr >= st.min_da_dr));
+  var traffic = s.organic_traffic != null ? s.organic_traffic : s.monthly_traffic;
+  check("Traffic", traffic != null, traffic >= st.min_traffic);
+  check("Spam score", s.spam_score != null, s.spam_score < st.max_spam_score);
+  check("Tier-1 traffic", s.traffic_tier1_pct != null, s.traffic_tier1_pct >= st.min_tier1_pct);
+  check("Referring domains", s.referring_domains != null, s.referring_domains >= st.min_referring_domains);
+  check("Domain age", s.domain_age_years != null, s.domain_age_years >= st.min_domain_age_years);
+  check("Traffic trend", s.traffic_trend_6m_pct != null, s.traffic_trend_6m_pct > -st.max_traffic_drop_pct);
+  check("Links per post", s.external_links_per_post_max != null, s.external_links_per_post_max <= st.max_external_links);
+  if (s.last_post_date) {
+    var d = new Date(String(s.last_post_date).length === 10 ? s.last_post_date + "T00:00:00" : s.last_post_date);
+    if (!isNaN(d.getTime())) {
+      var months = ((today || new Date()).getTime() - d.getTime()) / (1000 * 60 * 60 * 24 * 30.44);
+      check("Recently active", true, months <= st.max_inactive_months);
+    }
+  }
+  var lt = s.link_type, dl = s.disclosure_label;
+  if (lt && lt !== "Not Checked") {
+    var ok = lt !== "Temporary" && !(lt === "Do-Follow" && dl === "No");
+    if (lt === "Sponsored" && !st.accept_sponsored) ok = false;
+    if (lt === "No-Follow" && !st.accept_nofollow) ok = false;
+    check("Link policy", true, ok);
+  }
+  if (checked === 0) return { result: "Not Checked", failed: [], checked: 0 };
+  if (failed.length) return { result: "Below", failed: failed, checked: checked };
+  return { result: "Meets", failed: [], checked: checked };
+}
+function filterSites(sites, f) {
+  var q = (f.q || "").trim().toLowerCase();
+  return sites.filter(function (s) {
+    if (f.niche && f.niche !== "all" && s.niche !== f.niche) return false;
+    if (f.outreach && f.outreach !== "all" && s.outreach_status !== f.outreach) return false;
+    if (f.quality && f.quality !== "all" && s.quality_status !== f.quality) return false;
+    if (f.criteria && f.criteria !== "all" && s.criteria_result !== f.criteria) return false;
+    if (f.linkType && f.linkType !== "all" && s.link_type !== f.linkType) return false;
+    if (f.risk && f.risk !== "all" && s.link_compliance_risk !== f.risk) return false;
+    if (f.sheet) { for (var k in f.sheet) if (f.sheet[k] && f.sheet[k] !== "all" && sheetVal(s, k) !== f.sheet[k]) return false; }
+    if (q) {
+      var hay = ((s.name || "") + " " + (s.url || "")).toLowerCase();
+      if (hay.indexOf(q) === -1) return false;
+    }
+    return true;
+  });
+}
+function sortValue(s, key) {
+  switch (key) {
+    case "serial_no": return s.serial_no;
+    case "name": return (s.name || "").toLowerCase();
+    case "niche": return s.niche || "";
+    case "quality": return QUALITY.indexOf(s.quality_status);
+    case "link": return (LINK_TYPES.indexOf(s.link_type) * 10) + RISKS.indexOf(s.link_compliance_risk);
+    case "contact": return ((s.editor_name || "") + " " + (s.contact_email || "")).toLowerCase();
+    case "vendor_price": return s.vendor_price;
+    case "client_price": return s.client_price;
+    case "net_profit": return computeProfit(s);
+    case "outreach": return OUTREACH.indexOf(s.outreach_status);
+    case "followup": return s.follow_up_date || "";
+    case "dr": return s.dr_ahrefs;
+    case "traffic": return sheetTraffic(s);
+    case "top_country": return (s.top_country || "").toLowerCase();
+    case "language": return "english";
+    case "tat": return sheetTat(s);
+    case "price_label": return s.vendor_price != null ? s.vendor_price : -1;
+    case "words": return (s.word_count_limit || "").toLowerCase();
+    case "sponsored_tag": return s.link_type === "Sponsored" ? "Yes" : (s.link_type === "No-Follow" ? "No" : "");
+    case "notes": return (s.notes || "").toLowerCase();
+    default: return s.serial_no;
+  }
+}
+function sortSites(sites, key, dir) {
+  var d = dir === -1 ? -1 : 1;
+  return sites.slice().sort(function (a, b) {
+    var va = sortValue(a, key), vb = sortValue(b, key);
+    var aNull = va == null || va === "", bNull = vb == null || vb === "";
+    if (aNull && bNull) return 0;
+    if (aNull) return 1;
+    if (bNull) return -1;
+    if (typeof va === "number" && typeof vb === "number") return (va - vb) * d;
+    return String(va).localeCompare(String(vb)) * d;
+  });
+}
+function csvCell(v) {
+  var s = String(v == null ? "" : v);
+  if (s.indexOf('"') !== -1 || s.indexOf(",") !== -1 || s.indexOf("\n") !== -1 || s.indexOf("\r") !== -1) return '"' + s.replace(/"/g, '""') + '"';
+  return s;
+}
+var EXPORT_HEADERS = ["Serial", "Website", "URL", "Primary Niche", "Secondary Niche", "DA (Moz)", "DR (Ahrefs)", "Referring Domains", "Domain Age (years)", "Monthly Traffic", "Organic Traffic", "Organic Keywords", "Traffic Trend 6m (%)", "Top Country", "Tier-1 Traffic %", "Spam Score", "Google Indexed", "Safe Browsing", "HTTPS", "Wayback Check", "Ownership Change", "Editorial Policy URL", "Author Bios", "AI Content Flag", "Last Post Date", "Posts per Month", "Link Type", "External Links Max", "Anchor Policy", "Disclosure Label", "Compliance Risk", "Vendor Turnaround (days)", "Vendor Response Time", "Payment Terms", "Revision Policy", "Word Count Limit", "Client Content Allowed", "Checks Result", "Failed Checks", "Quality Status", "Red Flags", "Editor Name", "Contact Email", "Contact Form URL", "Vendor Price (USD)", "Client Price (USD)", "Net Profit (USD)", "Outreach Status", "Follow-up Date", "Follow-up Note", "Notes", "Metrics Source", "Metrics Checked On", "First Email", "Follow-up Due", "Reply Date", "Last Updated"];
+var EXPORT_FIELDS = ["serial_no", "name", "url", "niche", "secondary_niche", "da_moz", "dr_ahrefs", "referring_domains", "domain_age_years", "monthly_traffic", "organic_traffic", "organic_keywords", "traffic_trend_6m_pct", "top_country", "traffic_tier1_pct", "spam_score", "google_indexed", "safe_browsing_status", "https_status", "wayback_check", "ownership_change", "editorial_policy_url", "author_bios_present", "ai_content_flag", "last_post_date", "posts_per_month", "link_type", "external_links_per_post_max", "anchor_policy", "disclosure_label", "link_compliance_risk", "vendor_turnaround_days", "vendor_response_time", "payment_terms", "revision_policy", "word_count_limit", "client_content_allowed", "criteria_result", "failed_criteria", "quality_status", "red_flags", "editor_name", "contact_email", "contact_form_url", "vendor_price", "client_price", "net_profit", "outreach_status", "follow_up_date", "follow_up_note", "notes", "metrics_source", "metrics_checked_on", "first_email_date", "followup_due_date", "reply_date", "updated_at"];
+function exportRow(s) {
+  return EXPORT_FIELDS.map(function (k) {
+    var v = k === "net_profit" ? computeProfit(s) : k === "failed_criteria" ? (s.failed_criteria || []).join("; ") : s[k];
+    return v == null ? "" : v;
+  });
+}
+function buildCsv(sites, headers, rowFn) {
+  headers = headers || EXPORT_HEADERS; rowFn = rowFn || exportRow;
+  var lines = ["\uFEFF" + headers.map(csvCell).join(",")];
+  sites.forEach(function (s) { lines.push(rowFn(s).map(csvCell).join(",")); });
+  return lines.join("\r\n");
+}
+function normalizeUrl(u) {
+  try {
+    var x = new URL(String(u).trim());
+    if (x.protocol !== "http:" && x.protocol !== "https:") return "";
+    var path = x.pathname.replace(/\/+$/, "");
+    return (x.protocol + "//" + x.host + path).toLowerCase();
+  } catch (e) { return ""; }
+}
+function validateNewSite(f, sites) {
+  var errors = [];
+  if (!f.name || !f.name.trim()) errors.push("Website name is needed.");
+  if (!f.url || !f.url.trim()) errors.push("Website address is needed.");
+  else {
+    if (!normalizeUrl(f.url)) errors.push("That website address is not valid.");
+    else if (sites.some(s => normalizeUrl(s.url) === normalizeUrl(f.url))) errors.push("That website is already on the list.");
+  }
+  if (!f.niche || NICHES.indexOf(f.niche) === -1) errors.push("Choose a niche.");
+  if (f.secondary_niche && NICHES.indexOf(f.secondary_niche) === -1) errors.push("That secondary niche is not valid.");
+  if (f.secondary_niche && f.secondary_niche === f.niche) errors.push("Secondary niche must differ from the primary niche.");
+  if (f.contact_email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(f.contact_email.trim())) errors.push("That email is not valid.");
+  if (f.contact_form_url && !normalizeUrl(f.contact_form_url)) errors.push("That contact form address is not valid.");
+  if (f.editorial_policy_url && !normalizeUrl(f.editorial_policy_url)) errors.push("That editorial policy address is not valid.");
+  function numOk(v, max) { return v === "" || v == null || (!isNaN(+v) && +v >= 0 && (max == null || +v <= max)); }
+  if (!numOk(f.vendor_price)) errors.push("Vendor price must be 0 or more.");
+  if (!numOk(f.client_price)) errors.push("Client price must be 0 or more.");
+  if (!numOk(f.da_moz, 100)) errors.push("DA must be between 0 and 100.");
+  if (!numOk(f.dr_ahrefs, 100)) errors.push("DR must be between 0 and 100.");
+  if (!numOk(f.spam_score, 100)) errors.push("Spam score must be between 0 and 100.");
+  if (!numOk(f.traffic_tier1_pct, 100)) errors.push("Tier-1 traffic must be 0 to 100 percent.");
+  if (f.link_type && LINK_TYPES.indexOf(f.link_type) === -1) errors.push("That link type is not valid.");
+  return errors;
+}
+var SHEET_INTERNAL_HEADERS = ["Websites", "DR", "TRAFFIC (Ahrefs)", "TOP 3 TRAFFIC COUNTRIES", "LANGUAGE", "NICHE", "TAT", "General PRICE", "L.I", "CBD", "Deal Date", "LINK TYPE", "WORDS", "STATUS", "SPONSORED TAG", "CONTACT", "SAMPLE POST", "NOTES"];
+var SHEET_CLIENT_HEADERS = SHEET_INTERNAL_HEADERS.filter((x, i) => i !== 10 && i !== 13 && i !== 15);
+function sheetTraffic(s) { return s.monthly_traffic || s.organic_traffic; }
+function sheetTat(s) { var t = s.vendor_turnaround_days; return typeof t === "number" ? (t === 1 ? "1 day" : t + " days") : (t || ""); }
+function cleanClientNotes(n){var x=n||"";x=x.replace(/Portfolio also quoted:.*$/,"").replace(/; payment via[^.]*\./,".").replace(/ from [^\s,;]+@[^\s,;]+/g,"").replace(/[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/g,"").replace(/from [A-Z][a-z]+(?: [A-Z][a-z]+)+:/g,"").replace(/[a-z0-9-]+\.[a-z]{2,}\s*\$\d(?:[\d,]*\d)?/gi,"").replace(/\$\d(?:[\d,]*\d)?(?:\.\d+)?/g,"").replace(/\+?\d[\d\s()-]{7,}\d/g,"").replace(/\b(Razorpay|Dodo Payments?|Payoneer|Wise)\b,? ?/gi,"").replace(/:\s*,/g,":").replace(/,\s*,/g,",").replace(/ :/g,":").replace(/ ,/g,",").replace(/\s{2,}/g," ").replace(/ \./g,".").trim();return x;}
+function sheetRow(s, client) {
+  var t = sheetTraffic(s);
+  var row = [s.url, s.dr_ahrefs || "", t || "", s.top_country || "", "English", s.niche, sheetTat(s), s.vendor_price != null ? "$" + s.vendor_price : (s.priceLabel || "Ask price"), "", "", "", s.link_type || "", s.word_count_limit || "", s.outreach_status, (s.link_type === "Sponsored" ? "Yes" : (s.link_type === "No-Follow" ? "No" : "")), s.contact_email || (s.contactKind === "platform" ? "Platform: submit at " + new URL(s.url).hostname : (s.contact_form_url ? "Form: " + s.contact_form_url : "")), "", s.notes || ""];
+  if (client) {
+    row[17] = cleanClientNotes(s.notes || "");
+    row[6] = "To be confirmed";
+    row[7] = s.client_price != null ? fmtMoney(s.client_price) : "To be confirmed";
+    row.splice(15, 1); row.splice(13, 1); row.splice(10, 1);
+  }
+  return row;
+}
+function sheetRowInternal(s) { return sheetRow(s, false); }
+function sheetRowClient(s) { return sheetRow(s, true); }
+function sheetVal(s, key) {
+  if (key === "traffic") { var t = sheetTraffic(s); return t == null ? "Not listed" : (t >= 50000 ? "50,000+" : t >= 10000 ? "10,000+" : t >= 5000 ? "5,000+" : t >= 1000 ? "1,000+" : "Under 1,000"); }
+  var v = sheetRow(s, false)[{ language: 4, words: 12, tat: 6, price: 7, sponsored: 14, dr: 1 }[key]];
+  if (key === "dr") return v ? String(v) : "Not checked";
+  return v || { words: "Not stated", tat: "Not set", sponsored: "No tag" }[key];
+}
+function isoDay(d) { return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); }
+function addDays(iso, n) { var d = new Date(iso + "T00:00:00"); d.setDate(d.getDate() + n); return isoDay(d); }
+function isValidDay(iso) { if (!/^\d{4}-\d{2}-\d{2}$/.test(iso || "")) return false; var d = new Date(iso + "T00:00:00"); return !isNaN(d.getTime()) && isoDay(d) === iso; }
+function presetRange(p, today) {
+  var t = today || isoDay(new Date()), y = +t.slice(0, 4), m = +t.slice(5, 7) - 1;
+  if (p === "7d") return { from: addDays(t, -7), to: t };
+  if (p === "90d") return { from: addDays(t, -90), to: t };
+  if (p === "month") return { from: isoDay(new Date(y, m, 1)), to: t };
+  if (p === "lastmonth") { var f = new Date(y, m - 1, 1); return { from: isoDay(f), to: isoDay(new Date(y, m, 0)) }; }
+  return { from: addDays(t, -30), to: t };
+}
+function prevRange(from, to) {
+  var n = Math.round((new Date(to + "T00:00:00") - new Date(from + "T00:00:00")) / 86400000);
+  var pe = addDays(from, -1);
+  return { from: addDays(pe, -n), to: pe };
+}
+function siteDates(s) {
+  return [s.created_at, s.first_email_date, s.reply_date, s.follow_up_date, s.followup_due_date, s.updated_at].filter(Boolean).map(function (x) { return String(x).slice(0, 10); });
+}
+function siteInRange(s, from, to) { return siteDates(s).some(function (d) { return d >= from && d <= to; }); }
+function summarizeRange(sites) {
+  var contacted = sites.filter(function (s) { return s.outreach_status !== "New Lead" && s.outreach_status !== "Rejected"; }).length;
+  var closed = sites.filter(function (s) { return s.outreach_status === "Deal Finalized"; }).length;
+  var est = sites.reduce(function (a, s) { var p = computeProfit(s); return a + (p == null ? 0 : p); }, 0);
+  var pipe = sites.filter(function (s) { return s.outreach_status !== "Deal Finalized" && s.outreach_status !== "Rejected"; }).reduce(function (a, s) { var p = computeProfit(s); return a + (p == null ? 0 : p); }, 0);
+  return { total: sites.length, contacted: contacted, closed: closed, estProfit: est, pipelineProfit: pipe, highRisk: sites.filter(function (s) { return s.link_compliance_risk === "High"; }).length };
+}
+// ==PURE-END==
+</script>
+<div class="drawer-overlay" id="drawerOverlay" hidden></div>
+<aside class="drawer" id="filterDrawer" aria-label="Filters">
+  <div class="drawer-head"><h2>Filters</h2><button type="button" class="btn icon-btn" id="drawerClose" aria-label="Close">&#10005;</button></div>
+  <div class="drawer-body">
+    <div class="drawer-field"><label for="drawerSearch">Search field</label><input type="search" class="ctl" id="drawerSearch" placeholder="Search field" autocomplete="off"></div>
+    <div class="drawer-field"><label for="sheetView">Sheet view</label><select id="sheetView" class="ctl"><option value="my">My sheet (internal)</option><option value="client">Client sheet</option></select></div>
+    <h3>Website information</h3>
+    <div id="drawerFields"></div>
+    <h3>Sheet columns</h3>
+    <div id="sheetFields"></div>
+  </div>
+  <div class="drawer-actions"><button type="button" class="btn" id="drawerClear">Clear filters</button><button type="button" class="btn" id="drawerSaveSmart">Save as Smart List</button><button type="button" class="btn btn-primary" id="drawerApply">Show results</button></div>
+</aside>
+<aside class="drawer" id="colsDrawer" aria-label="Columns">
+  <div class="drawer-head"><h2>Columns</h2><button type="button" class="btn icon-btn" id="colsClose" aria-label="Close">&#10005;</button></div>
+  <div class="drawer-body">
+    <div id="colsList"></div>
+    <div id="colsCustomForm" hidden>
+      <div class="drawer-field"><label for="colsCustomName">Custom field name</label><input type="text" class="ctl" id="colsCustomName" placeholder="e.g. My note" autocomplete="off"></div>
+      <button type="button" class="btn btn-primary" id="colsCustomAdd">Add custom field</button>
+    </div>
+  </div>
+  <div class="drawer-actions cols-actions"><button type="button" class="linklike" id="colsAddFieldBtn">Add custom field</button><button type="button" class="linklike" id="colsReset">Reset widths</button><span class="cols-actions-right"><button type="button" class="btn" id="colsCancel">Cancel</button><button type="button" class="btn btn-primary" id="colsApply">Apply</button></span></div>
+</aside>
+<aside class="drawer" id="smartDrawer" aria-label="Add smart list">
+  <div class="drawer-head"><h2>Add Smart List</h2><button type="button" class="btn icon-btn" id="smartClose" aria-label="Close">&#10005;</button></div>
+  <div class="drawer-body">
+    <p class="muted" id="slViewLabel">Saving to: All Websites</p>
+    <div class="drawer-field"><label for="slName">Smart list name</label><input type="text" class="ctl" id="slName" placeholder="e.g. High DR, no reply yet" autocomplete="off"></div>
+    <div class="drawer-field"><label for="slSearch">Search</label><input type="search" class="ctl" id="slSearch" placeholder="Search websites" autocomplete="off"></div>
+    <h3>Filters</h3>
+    <div id="slFields"></div>
+    <h3>Sheet columns</h3>
+    <div id="slSheetFields"></div>
+  </div>
+  <div class="drawer-actions"><button type="button" class="btn" id="smartCancel">Cancel</button><button type="button" class="btn btn-primary" id="smartSave">Save Smart List</button></div>
+</aside>
+<div id="toast" class="toast" role="status" hidden></div>
+<div class="col-menu" id="colMenu" hidden></div>
+<script>
+// ===== App logic (uses DOM and localStorage; not part of the pure test block) =====
+var LS_KEY = "gbob-dashboard-v2";
+var state = { version: "2.0.0", last_updated_at: "", settings: {}, sites: [], activity: [] };
+function freshFilters() { return { q: "", niche: "all", outreach: "all", quality: "all", criteria: "all", linkType: "all", risk: "all", sheet: {} }; }
+var filters = freshFilters();
+var sheetView = "my";
+var sortKey = "serial_no", sortDir = 1;
+var page = 1, perPage = 20, totalPages = 1;
+var dirty = false;
+
+function $(id) { return document.getElementById(id); }
+function save() {
+  try { localStorage.setItem(LS_KEY, JSON.stringify(state)); } catch (e) { toastMsg("Could not save. Your browser storage may be full."); }
+}
+function nowIso() { return new Date().toISOString(); }
+function logActivity(name, field, oldVal, newVal) {
+  state.activity.unshift({ at: nowIso(), site: name, field: field, old: oldVal == null ? "" : String(oldVal), "new": newVal == null ? "" : String(newVal) });
+  state.last_updated_at = nowIso();
+}
+function recomputeSite(s, silent) {
+  var oldRisk = s.link_compliance_risk, oldCrit = s.criteria_result;
+  var oldFailed = (s.failed_criteria || []).join("; ");
+  s.link_compliance_risk = computeRisk(s.link_type, s.disclosure_label);
+  var c = computeCriteria(s, state.settings);
+  s.criteria_result = c.result;
+  s.failed_criteria = c.failed;
+  var newFailed = c.failed.join("; ");
+  if (!silent) {
+    if (oldRisk !== s.link_compliance_risk) logActivity(s.name, "Link compliance risk", oldRisk, s.link_compliance_risk);
+    if (oldCrit !== c.result) logActivity(s.name, "Criteria result", oldCrit, c.result);
+    if (oldFailed !== newFailed) logActivity(s.name, "Failed checks", oldFailed, newFailed);
+  }
+}
+function recomputeAll(silent) {
+  state.sites.forEach(function (s) { recomputeSite(s, silent); });
+}
+function normalizeSite(raw) {
+  var d = {
+    serial_no: 0, name: "", url: "", niche: "", secondary_niche: "",
+    da_moz: null, dr_ahrefs: null, referring_domains: null, domain_age_years: null,
+    monthly_traffic: null, organic_traffic: null, organic_keywords: null,
+    traffic_trend_6m_pct: null, top_country: "", traffic_tier1_pct: null, spam_score: null,
+    google_indexed: "Not Checked", safe_browsing_status: "Not Checked", https_status: "Not Checked",
+    wayback_check: "Not Checked", ownership_change: "Not Checked", editorial_policy_url: "",
+    author_bios_present: "Not Checked", ai_content_flag: "Not Checked", last_post_date: "", posts_per_month: null,
+    link_type: "Not Checked", external_links_per_post_max: null, anchor_policy: "",
+    disclosure_label: "Not Checked", link_compliance_risk: "Medium",
+    vendor_turnaround_days: null, vendor_response_time: "", payment_terms: "",
+    revision_policy: "", word_count_limit: "", client_content_allowed: "Not Checked",
+    criteria_result: "Not Checked", failed_criteria: [], quality_status: "Pending",
+    red_flags: "", editor_name: "", contact_email: "", contact_form_url: "",
+    vendor_price: null, client_price: null, outreach_status: "New Lead",
+    follow_up_date: "", follow_up_note: "", notes: "", metrics_source: "",
+    metrics_checked_on: "", first_email_date: "", followup_due_date: "", reply_date: "", updated_at: "",
+    custom: {}
+  };
+  Object.keys(raw || {}).forEach(function (k) {
+    if (k === "vendor_price" || k === "client_price") { if (raw[k] != null && raw[k] !== "") d[k] = +raw[k]; }
+    else if (k === "failed_criteria") d[k] = Array.isArray(raw[k]) ? raw[k] : [];
+    else if (k === "custom") d[k] = raw[k] && typeof raw[k] === "object" ? raw[k] : {};
+    else d[k] = raw[k];
+  });
+  if (typeof d.serial_no === "string") d.serial_no = +d.serial_no || 0;
+  if (!d.custom || typeof d.custom !== "object") d.custom = {};
+  return d;
+}
+function loadState(data) {
+  state.version = data.version || "2.0.0";
+  state.last_updated_at = data.last_updated_at || "";
+  state.settings = Object.assign(JSON.parse(JSON.stringify(DEFAULT_SETTINGS)), data.settings || {});
+  state.sites = (data.sites || []).map(normalizeSite);
+  state.activity = Array.isArray(data.activity_log) ? data.activity_log.slice() : (Array.isArray(data.activity) ? data.activity.slice() : []);
+  recomputeAll(true);
+}
+function toastMsg(msg) {
+  var t = $("toast");
+  t.textContent = msg;
+  t.hidden = false;
+  clearTimeout(toastMsg._t);
+  toastMsg._t = setTimeout(function () { t.hidden = true; }, 3500);
+}
+function setStatus(el, msg, ok) {
+  if (!el) return;
+  el.textContent = msg;
+  el.className = "status-line" + (ok === true ? " ok" : ok === false ? " err" : "");
+}
+
+var COLUMNS = [
+  { key: "serial_no", label: "#" },
+  { key: "name", label: "Website", sheet: "Websites" },
+  { key: "niche", label: "Primary Niche", sheet: "NICHE" },
+  { key: "dr", label: "DR", sheet: "DR" },
+  { key: "traffic", label: "TRAFFIC", sheet: "TRAFFIC (Ahrefs)" },
+  { key: "top_country", label: "Top Traffic Countries", sheet: "TOP 3 TRAFFIC COUNTRIES" },
+  { key: "language", label: "Language", sheet: "LANGUAGE" },
+  { key: "quality", label: "Quality Status" },
+  { key: "link", label: "Link Type / Risk", sheet: "LINK TYPE" },
+  { key: "contact", label: "Contact Info", sheet: "CONTACT" },
+  { key: "vendor_price", label: "Vendor ($)" },
+  { key: "client_price", label: "Client ($)" },
+  { key: "net_profit", label: "Net Profit ($)" },
+  { key: "outreach", label: "Outreach Status", sheet: "STATUS" },
+  { key: "followup", label: "Follow-up Date" },
+  { key: "tat", label: "TAT", sheet: "TAT" },
+  { key: "price_label", label: "General Price", sheet: "General PRICE" },
+  { key: "words", label: "Words", sheet: "WORDS" },
+  { key: "sponsored_tag", label: "Sponsored Tag", sheet: "SPONSORED TAG" },
+  { key: "li", label: "L.I", sheet: "L.I" },
+  { key: "cbd", label: "CBD", sheet: "CBD" },
+  { key: "deal_date", label: "Deal Date", sheet: "Deal Date" },
+  { key: "sample_post", label: "Sample Post", sheet: "SAMPLE POST" },
+  { key: "notes", label: "Notes", sheet: "NOTES" }
+];
+// Client sheet view: only the 15 client sheet columns, in sheet order.
+var CLIENT_COLUMNS = [
+  { key: "name", label: "Websites" },
+  { key: "dr", label: "DR" },
+  { key: "traffic", label: "TRAFFIC (Ahrefs)" },
+  { key: "top_country", label: "TOP TRAFFIC COUNTRIES" },
+  { key: "language", label: "LANGUAGE" },
+  { key: "niche", label: "NICHE" },
+  { key: "tat", label: "TAT" },
+  { key: "price_label", label: "General PRICE" },
+  { key: "li", label: "L.I" },
+  { key: "cbd", label: "CBD" },
+  { key: "link", label: "LINK TYPE" },
+  { key: "words", label: "WORDS" },
+  { key: "sponsored_tag", label: "SPONSORED TAG" },
+  { key: "sample_post", label: "SAMPLE POST" },
+  { key: "notes", label: "NOTES" }
+];
+var DEFAULT_VISIBLE = COLUMNS.map(c => c.key).filter(k => ["li", "cbd", "deal_date", "sample_post"].indexOf(k) === -1);
+var DEFAULT_CLIENT_VISIBLE = CLIENT_COLUMNS.map(c => c.key).filter(k => ["li", "cbd", "sample_post"].indexOf(k) === -1);
+// Custom columns (user-created, per view). Loaded before visibleCols so a saved
+// visible list can reference them; they are never in the defaults (hidden until ticked).
+var customCols = { all: [], client: [] };
+function loadCustomCols() {
+  try {
+    var d = JSON.parse(localStorage.getItem("gbob-custom-cols-v1") || "null");
+    if (d) {
+      ["all", "client"].forEach(function (v) {
+        (d[v] || []).forEach(function (c) {
+          if (c && c.key && c.label) { customCols[v].push({ key: c.key, label: c.label, custom: true }); }
+        });
+      });
+    }
+  } catch (e) {}
+  customCols.all.forEach(function (c) { COLUMNS.push(c); });
+  customCols.client.forEach(function (c) { CLIENT_COLUMNS.push(c); });
+}
+function saveCustomCols() { try { localStorage.setItem("gbob-custom-cols-v1", JSON.stringify(customCols)); } catch (e) {} }
+loadCustomCols();
+function loadCols(key, fallback) {
+  try { var v = JSON.parse(localStorage.getItem(key) || "null"); if (Array.isArray(v) && v.length) return v.filter(k => fallback.indexOf(k) !== -1 || COLUMNS.some(c => c.key === k) || CLIENT_COLUMNS.some(c => c.key === k)); } catch (e) {}
+  return fallback.slice();
+}
+var visibleCols = loadCols("gbob-cols-v1", DEFAULT_VISIBLE);
+var visibleClientCols = loadCols("gbob-client-cols-v1", DEFAULT_CLIENT_VISIBLE);
+function saveCols() {
+  try { localStorage.setItem("gbob-cols-v1", JSON.stringify(visibleCols)); localStorage.setItem("gbob-client-cols-v1", JSON.stringify(visibleClientCols)); } catch (e) {}
+}
+function sponsoredTag(s) { return s.link_type === "Sponsored" ? "Yes" : (s.link_type === "No-Follow" ? "No" : ""); }
+function priceLabel(s) { return s.vendor_price != null ? "$" + s.vendor_price : (s.priceLabel || "Ask price"); }
+function customCell(s, key) {
+  var v = (s.custom || {})[key];
+  return v == null || v === "" ? '<span class="muted">Not set</span>' : esc(v);
+}
+function cellFor(s, key) {
+  if (key.indexOf("custom_") === 0) return customCell(s, key);
+  var profit = computeProfit(s);
+  switch (key) {
+    case "serial_no": return s.serial_no;
+    case "name": return '<a href="' + esc(s.url) + '" target="_blank" rel="noopener">' + esc(s.name) + "</a>";
+    case "niche": return esc(s.niche) + (s.secondary_niche ? "<br><span class='muted'>" + esc(s.secondary_niche) + "</span>" : "");
+    case "dr": return s.dr_ahrefs == null ? '<span class="muted">Not checked</span>' : esc(String(s.dr_ahrefs));
+    case "traffic": { var t = sheetTraffic(s); return t == null ? '<span class="muted">Not listed</span>' : esc(fmtNum(t)); }
+    case "top_country": return s.top_country ? esc(s.top_country) : '<span class="muted">Not listed</span>';
+    case "language": return "English";
+    case "quality": return '<span class="badge ' + badgeClass(s.quality_status, "quality") + '">' + esc(s.quality_status) + "</span>";
+    case "link": return linkBadges(s);
+    case "contact": return esc(s.editor_name || "") + (s.contact_email ? '<br><a href="mailto:' + esc(s.contact_email) + '">' + esc(s.contact_email) + "</a>" : "");
+    case "vendor_price": return s.vendor_price == null ? '<span class="muted">Ask price</span>' : '<span class="money">' + esc(fmtMoney(s.vendor_price)) + '</span>';
+    case "client_price": return s.client_price == null ? '<span class="muted">To be confirmed</span>' : '<span class="money">' + esc(fmtMoney(s.client_price)) + '</span>';
+    case "net_profit": return profitHtml(profit);
+    case "outreach": return '<span class="badge ' + badgeClass(s.outreach_status, "outreach") + '">' + esc(s.outreach_status) + '</span>';
+    case "followup": return s.follow_up_date ? esc(fmtDate(s.follow_up_date)) : '<span class="muted">None</span>';
+    case "tat": return sheetTat(s) ? esc(sheetTat(s)) : '<span class="muted">Not set</span>';
+    case "price_label": return esc(priceLabel(s));
+    case "words": return s.word_count_limit ? esc(s.word_count_limit) : '<span class="muted">Not stated</span>';
+    case "sponsored_tag": return sponsoredTag(s) ? esc(sponsoredTag(s)) : '<span class="muted">No tag</span>';
+    case "li": case "cbd": case "deal_date": case "sample_post": return '<span class="muted">Not set</span>';
+    case "notes": return esc(s.notes || "");
+    default: return "";
+  }
+}
+function clientCellFor(s, key) {
+  switch (key) {
+    case "tat": case "price_label": return "To be confirmed";
+    case "notes": return esc(cleanClientNotes(s.notes || ""));
+    case "link": return linkBadges(s);
+    default: return cellFor(s, key);
+  }
+}
+function linkBadges(s) { return '<span class="badge ' + badgeClass(s.link_type, "criteria") + '">' + esc(s.link_type) + '</span> <span class="badge ' + badgeClass(s.link_compliance_risk, "risk") + '">Risk: ' + esc(s.link_compliance_risk) + "</span>"; }
+
+function profitHtml(p) { return p == null ? '<span class="muted">Not set</span>' : '<span class="money' + (p < 0 ? ' neg' : '') + '">' + esc(fmtMoney(p)) + "</span>"; }
+function badgeClass(v, kind) {
+  var map = {
+    quality: { "Verified": "b-green", "Pending": "b-amber", "Rejected": "b-red", "Flagged": "b-red" },
+    criteria: { "Meets": "b-green", "Below": "b-red", "Not Checked": "b-neutral" },
+    risk: { "Low": "b-green", "Medium": "b-amber", "High": "b-red" }, outreach: { "New Lead": "b-neutral", "Email Sent": "b-amber", "Replied": "b-green", "Negotiating": "b-amber", "Deal Finalized": "b-green", "Rejected": "b-red" }
+  };
+  return (map[kind] && map[kind][v]) || "b-neutral";
+}
+
+function cardHtml(cards) {
+  return cards.map(function (c) {
+    return '<div class="summary-card"><div class="label">' + esc(c[0]) + '</div><div class="value' + (c[0] === "High-Compliance-Risk Sites" && c[1] > 0 ? " neg" : "") + '">' + esc(String(c[1])) + "</div>" + (c[2] ? "<div class=\"sub\">Previous period: " + esc(c[2]) + "</div>" : "") + "</div>";
+  }).join("");
+}
+function renderSummary() {
+  var total = state.sites.length;
+  var highRisk = state.sites.filter(s => s.link_compliance_risk === "High").length;
+  var cards;
+  if (sheetView === "client") {
+    // Client view: no outreach counts, no profit, no follow-up names/dates.
+    cards = [
+      ["Total Websites Found", total],
+      ["Price", "To be confirmed"],
+      ["Turnaround", "To be confirmed"],
+      ["High-Compliance-Risk Sites", highRisk]
+    ];
+    $("summaryCards").innerHTML = cardHtml(cards);
+    var ce = $("counts"); if (ce) ce.textContent = total + " websites";
+    $("dueStrip").textContent = "Follow-ups are managed by your link building expert.";
+    return;
+  }
+  var list = rangedSites();
+  var sum = summarizeRange(list);
+  var prev = null;
+  if (dateRange.compare === "prev") { var pr = prevRange(dateRange.from, dateRange.to); prev = summarizeRange(state.sites.filter(function (s) { return siteInRange(s, pr.from, pr.to); })); }
+  var emailed = list.filter(function (s) { return s.first_email_date; }).length;
+  var replied = list.filter(function (s) { return s.reply_date || s.outreach_status === "Replied"; }).length;
+  var fups = list.filter(function (s) { return s.followup_due_date || s.follow_up_date || s.followup_sent_date; }).length;
+  cards = [
+    ["Total Websites", sum.total, prev ? prev.total + " websites" : ""],
+    ["Emails Sent", emailed, ""],
+    ["Replied", replied, ""],
+    ["Follow-ups", fups, ""],
+    ["Deals Closed", sum.closed, prev ? String(prev.closed) : ""],
+    ["High-Compliance-Risk Sites", sum.highRisk, prev ? String(prev.highRisk) : ""]
+  ];
+  $("summaryCards").innerHTML = cardHtml(cards);
+  var ce = $("counts"); if (ce) ce.textContent = total + " websites - " + sum.contacted + " contacted - " + sum.closed + " deals closed";
+  if (!list.length) { $("dueStrip").textContent = "No data found for this date range."; return; }
+  // Follow-ups due strip (in-range sites only)
+  var today = new Date(); today.setHours(0, 0, 0, 0);
+  var soon = new Date(today.getTime() + 7 * 24 * 60 * 60 * 1000);
+  var due = list.filter(function (s) {
+    var d = s.follow_up_date || s.followup_due_date;
+    if (!d || s.outreach_status === "Deal Finalized" || s.outreach_status === "Rejected") return false;
+    var dt = new Date(d.length === 10 ? d + "T00:00:00" : d);
+    return !isNaN(dt.getTime()) && dt <= soon;
+  });
+  $("dueStrip").innerHTML = due.length
+    ? "<b>Follow-ups due soon:</b> " + esc(due.map(s => s.name + " (" + fmtDate(s.follow_up_date || s.followup_due_date) + ")").join(", "))
+    : "No follow-ups due in the next 7 days.";
+}
+function visibleColumns() { return COLUMNS.filter(c => visibleCols.indexOf(c.key) !== -1); }
+function visibleClientColumns() { return CLIENT_COLUMNS.filter(c => visibleClientCols.indexOf(c.key) !== -1); }
+// Google Sheets-style columns: equal widths, fixed layout, clip + ellipsis,
+// drag resize, per-column header menu. Widths/wrap/freeze persist per view.
+var COL_W = 120, COL_MIN = 80, COL_MAX = 400;
+var colW = { all: {}, client: {} }, colWrap = { all: {}, client: {} }, colFrozen = { all: null, client: null };
+function loadColWidths() { try { var d = JSON.parse(localStorage.getItem("gbob-colwidths-v1") || "null"); if (d) { if (d.w) colW = d.w; if (d.wrap) colWrap = d.wrap; if (d.frozen) colFrozen = d.frozen; } } catch (e) {} }
+function saveColWidths() { try { localStorage.setItem("gbob-colwidths-v1", JSON.stringify({ w: colW, wrap: colWrap, frozen: colFrozen })); } catch (e) {} }
+function colWidthFor(view, key) { var w = colW[view] && colW[view][key]; return w ? Math.max(COL_MIN, Math.min(COL_MAX, +w || COL_W)) : COL_W; }
+function resetColWidths(view) { colW[view] = {}; colWrap[view] = {}; colFrozen[view] = null; saveColWidths(); render(); toastMsg("Column widths reset."); }
+function renderTableInto(headId, bodyId, colId, view, cols, list, cellFn) {
+  var head = $(headId), body = $(bodyId), cg = $(colId);
+  if (!head || !body) return;
+  var fi = colFrozen[view] ? cols.findIndex(function (c) { return c.key === colFrozen[view]; }) : -1;
+  var lefts = [], acc = 44;
+  cols.forEach(function (c) { lefts.push(acc); acc += c.key === "serial_no" ? 48 : colWidthFor(view, c.key); });
+  if (cg) cg.innerHTML = '<col style="width:44px">' + cols.map(function (c) { return '<col style="width:' + (c.key === "serial_no" ? 48 : colWidthFor(view, c.key)) + 'px">'; }).join("");
+  head.innerHTML = '<th scope="col"><input type="checkbox" class="row-check-all" aria-label="Select all websites"></th>' + cols.map(function (c, i) {
+    var arrow = sortKey === c.key ? (sortDir === 1 ? " ▲" : " ▼") : "";
+    var fr = fi >= 0 && i <= fi ? ' class="frozen" style="left:' + lefts[i] + 'px"' : "";
+    return '<th scope="col" data-col="' + c.key + '" data-view="' + view + '"' + fr + ' title="' + esc(c.label) + '"><button type="button" class="sort-btn" data-sort="' + c.key + '">' + esc(c.label) + arrow + '</button><button type="button" class="col-menu-btn" data-colmenu="' + c.key + '" data-view="' + view + '" aria-label="Column options for ' + esc(c.label) + '">▾</button><span class="col-resize" data-resize="' + c.key + '" data-view="' + view + '"></span></th>';
+  }).join("");
+  body.innerHTML = list.length ? list.map(function (s) {
+    var ck = fi >= 0 ? ' class="frozen" style="left:0px"' : "";
+    return "<tr data-serial=\"" + s.serial_no + "\"><td" + ck + "><input type=\"checkbox\" class=\"row-check\" data-serial=\"" + s.serial_no + "\" aria-label=\"Select " + esc(s.name) + "\"></td>" + cols.map(function (c, i) {
+      var v = cellFn(s, c.key);
+      var cls = [];
+      if (fi >= 0 && i <= fi) cls.push("frozen");
+      if (colWrap[view] && colWrap[view][c.key]) cls.push("wrap");
+      var at = cls.length ? ' class="' + cls.join(" ") + '"' : "";
+      if (fi >= 0 && i <= fi) at += ' style="left:' + lefts[i] + 'px"';
+      return "<td" + at + ">" + (c.key === "name" ? '<span class="site-cell">' + avatarHtml(s.name) + v + "</span>" : v) + "</td>";
+    }).join("") + "</tr>";
+  }).join("") : '<tr class="empty-row"><td colspan="' + (cols.length + 1) + '">No websites match these filters. Try clearing the filters.</td></tr>';
+  body.querySelectorAll("td").forEach(function (td) {
+    var a = td.querySelector("a"), inp = td.querySelector("input,select");
+    var t = a ? a.textContent.trim() : inp ? inp.value : td.textContent.trim();
+    if (t) td.title = t;
+  });
+}
+function renderTable(list) { renderTableInto("headRow", "rows", "colGroup", "all", visibleColumns(), list, function (s, k) { return cellFor(s, k); }); }
+function renderClientTable(list) { renderTableInto("clientHeadRow", "clientRows", "clientColGroup", "client", visibleClientColumns(), list, clientCellFor); }
+var colMenuCtx = null;
+function openColMenu(view, key, x, y) {
+  var cols = view === "client" ? CLIENT_COLUMNS : COLUMNS;
+  var c = null; cols.forEach(function (cc) { if (cc.key === key) c = cc; });
+  if (!c) return;
+  colMenuCtx = { view: view, key: key };
+  var m = $("colMenu");
+  var fr = colFrozen[view] === key;
+  var wr = colWrap[view] && colWrap[view][key];
+  m.innerHTML = '<div class="col-menu-title">' + esc(c.label) + '</div>'
+    + '<button type="button" data-act="asc">Sort A to Z</button>'
+    + '<button type="button" data-act="desc">Sort Z to A</button>'
+    + '<button type="button" data-act="hide">Hide column</button>'
+    + '<label>Width (px) <input type="number" id="colMenuWidth" min="80" max="400" value="' + colWidthFor(view, key) + '"></label>'
+    + '<button type="button" data-act="resize">Apply width</button>'
+    + '<button type="button" data-act="freeze">' + (fr ? "Unfreeze column" : "Freeze column") + '</button>'
+    + '<button type="button" data-act="wrap">Wrap text: ' + (wr ? "On" : "Off") + '</button>';
+  m.hidden = false;
+  var r = m.getBoundingClientRect();
+  m.style.left = Math.max(8, Math.min(x, window.innerWidth - r.width - 8)) + "px";
+  m.style.top = Math.max(8, Math.min(y, window.innerHeight - r.height - 8)) + "px";
+}
+function closeColMenu() { var m = $("colMenu"); if (m) m.hidden = true; colMenuCtx = null; }
+function renderFollowups() {
+  var host = $("followList"); if (!host) return;
+  var items = state.sites.filter(s => s.follow_up_date || s.followup_due_date).slice().sort(function (a, b) { return String(a.follow_up_date || a.followup_due_date).localeCompare(String(b.follow_up_date || b.followup_due_date)); });
+  host.innerHTML = items.length ? "<ul class='log-list'>" + items.map(function (s) {
+    return "<li><strong>" + esc(s.name) + "</strong> - follow-up " + esc(fmtDate(s.follow_up_date || s.followup_due_date)) + (s.follow_up_note ? " - " + esc(s.follow_up_note) : "") + "</li>";
+  }).join("") + "</ul>" : '<p class="muted">No follow-ups scheduled.</p>';
+}
+var VIEW_SECTIONS = {
+  dashboard: ["summarySection"],
+  all: ["allSection"],
+  client: ["clientSection"],
+  smartlists: ["smartSection"],
+  followups: ["followupsSection"],
+  report: ["reportSection"],
+  log: ["logSection"],
+  backup: ["backupSection"],
+  settings: ["settingsSection"]
+};
+var currentView = "all";
+function showView(name) {
+  if ((name === "followups" || name === "log" || name === "backup" || name === "settings") && sheetView === "client") { toastMsg("Switch to All Websites to see this."); return; }
+  currentView = name;
+  if (name === "all") sheetView = "my";
+  if (name === "client") sheetView = "client";
+  var vt = $("viewTab");
+  if (vt) vt.textContent = sheetView === "client" ? "Client Sheet" : "All Websites";
+  var st = $("smartTab");
+  if (st) st.classList.toggle("active", name === "smartlists");
+  Object.keys(VIEW_SECTIONS).forEach(function (v) {
+    VIEW_SECTIONS[v].forEach(function (id) { var el = $(id); if (el) el.hidden = (v !== name); });
+  });
+  if (name === "report") buildReport();
+  if (name === "settings") { var p = $("settingsPanel"); if (p) p.open = true; }
+  if (name === "followups") renderFollowups();
+  if (name === "smartlists") renderSmartLists();
+  buildTopMenu();
+  document.querySelectorAll(".sn").forEach(function (x) { x.classList.toggle("active", x.getAttribute("data-nav") === name); });
+  document.body.classList.remove("nav-open");
+  render();
+}
+function toggleCol(k, on) {
+  visibleCols = on ? visibleCols.concat([k]) : visibleCols.filter(x => x !== k);
+  if (!visibleCols.length) { visibleCols = ["serial_no", "name"]; }
+  saveCols(); refreshColsButtons(); render();
+}
+function toggleClientCol(k, on) {
+  visibleClientCols = on ? visibleClientCols.concat([k]) : visibleClientCols.filter(x => x !== k);
+  if (!visibleClientCols.length) { visibleClientCols = ["name"]; }
+  saveCols(); refreshColsButtons(); render();
+}
+function refreshColsButtons() {
+  var b = $("colsBtn"); if (b) b.textContent = "Columns (" + visibleCols.length + "/" + COLUMNS.length + ")";
+  var cb = $("colsBtnClient"); if (cb) cb.textContent = "Columns (" + visibleClientCols.length + "/" + CLIENT_COLUMNS.length + ")";
+}
+function initials(n) { var w = String(n || "").split(/[^A-Za-z0-9]+/).filter(Boolean); if (!w.length) return "?"; return ((w[0][0] || "") + (w[1] ? w[1][0] : (w[0][1] || ""))).toUpperCase(); }
+function avatarColor(n) { var pal = ["#b45309", "#047857", "#1d4ed8", "#6d28d9", "#be185d", "#0f766e", "#c2410c"], x = 0; String(n || "").split("").forEach(function (c) { x = (x * 31 + c.charCodeAt(0)) % 997; }); return pal[x % pal.length]; }
+function avatarHtml(n) { return '<span class="avatar" style="background:' + avatarColor(n) + '">' + esc(initials(n)) + "</span>"; }
+function renderActivity() {
+  if (sheetView === "client") {
+    $("logList").innerHTML = '<li class="muted">Activity is hidden in Client view.</li>';
+    $("logCount").textContent = "";
+    return;
+  }
+  var items = state.activity.slice(0, 50);
+  $("logList").innerHTML = items.length ? items.map(function (a) {
+    return "<li><strong>" + esc(fmtDateTime(a.at)) + "</strong> - " + esc(a.site) + " - " + esc(a.field) + ": " + esc(a.old || "(blank)") + " &rarr; " + esc(a.new || "(blank)") + "</li>";
+  }).join("") : '<li class="muted">No changes yet.</li>';
+  $("logCount").textContent = state.activity.length + " change(s) recorded.";
+}
+var SETTINGS_FIELDS = [
+  ["min_da_dr", "Min DA / DR"], ["ideal_da_dr", "Ideal DA / DR"],
+  ["min_traffic", "Minimum traffic"], ["ideal_traffic", "Ideal traffic"],
+  ["max_spam_score", "Max spam score (%)"], ["ideal_spam_score", "Ideal spam score (%)"],
+  ["min_tier1_pct", "Min Tier-1 traffic (%)"], ["min_referring_domains", "Min referring domains"],
+  ["min_domain_age_years", "Min domain age (years)"], ["max_traffic_drop_pct", "Max 6-month traffic drop (%)"],
+  ["max_external_links", "Max links per post"], ["max_inactive_months", "Max months since last post"]
+];
+function renderSettings() {
+  var host = $("settingsGrid");
+  if (!host.dataset.built) {
+    host.innerHTML = SETTINGS_FIELDS.map(function (f) {
+      return '<div class="field"><label for="set-' + f[0] + '">' + f[1] + '</label><input type="number" id="set-' + f[0] + '" data-setting="' + f[0] + '" min="0"></div>';
+    }).join("");
+    host.dataset.built = "1";
+  }
+  SETTINGS_FIELDS.forEach(function (f) {
+    var el = $("set-" + f[0]);
+    if (el && document.activeElement !== el) el.value = state.settings[f[0]];
+  });
+  $("acceptSponsored").checked = !!state.settings.accept_sponsored;
+  $("acceptNofollow").checked = !!state.settings.accept_nofollow;
+}
+function syncPageFooters() {
+  document.querySelectorAll(".table-footer").forEach(function (f) {
+    f.querySelector(".page-label").textContent = "Page " + page + " of " + totalPages;
+    f.querySelector(".page-size").value = String(perPage);
+    f.querySelector(".page-prev").disabled = page <= 1;
+    f.querySelector(".page-next").disabled = page >= totalPages;
+    var n = f.querySelector(".page-num"); n.textContent = String(page); n.classList.toggle("active", true);
+  });
+}
+function syncSortBtns() {
+  var on = sortKey !== "serial_no";
+  ["sortBtn", "sortBtnClient"].forEach(function (id) { var b = $(id); if (!b) return; b.textContent = on ? "Sort (1)" : "Sort"; b.classList.toggle("sort-active", on); });
+}
+function render() {
+  var filtered = sortSites(filterSites(state.sites, filters), sortKey, sortDir);
+  totalPages = Math.max(1, Math.ceil(filtered.length / perPage));
+  if (page > totalPages) page = totalPages;
+  var list = filtered.slice((page - 1) * perPage, page * perPage);
+  renderSummary();
+  renderTable(list);
+  renderClientTable(list);
+  renderActivity();
+  renderSettings();
+  renderFollowups();
+  $("resultCount").textContent = list.length + " of " + state.sites.length + " results";
+  var cr = $("clientResultCount"); if (cr) cr.textContent = list.length + " of " + state.sites.length + " websites";
+  var cp = $("countPill"); if (cp) cp.textContent = list.length === 1 ? "1 Website" : list.length + " Websites";
+  var ccp = $("clientCountPill"); if (ccp) ccp.textContent = list.length === 1 ? "1 Website" : list.length + " Websites";
+  var up = $("unsavedPill"); if (up) up.hidden = !dirty;
+  var up2 = $("unsavedPillClient"); if (up2) up2.hidden = !dirty;
+  $("sheetView").value = sheetView;
+  var cvw = sheetView === "client";
+  document.body.classList.toggle("client-view", cvw);
+  var db = $("dashBar"); if (db) db.style.display = cvw ? "none" : "";
+  var rn = $("rangeNote");
+  if (rn) {
+    if (cvw) { rn.style.display = "none"; }
+    else {
+      rn.style.display = "";
+      var n = rangedSites().length;
+      rn.textContent = "Showing activity from " + fmtDate(dateRange.from) + " to " + fmtDate(dateRange.to) + " - " + n + " of " + state.sites.length + " websites have activity in this range. The date range filters the Dashboard and Reports only; All Websites and Client Sheet keep their own filters.";
+    }
+  }
+  var drb = $("dateRangeBtn"); if (drb) drb.innerHTML = esc(dateRange.lbl || "Last 30 days") + " &#9662;";
+  var dvs = $("dashViewSel"); if (dvs && ["dashboard", "all", "client", "report"].indexOf(currentView) !== -1) dvs.value = currentView;
+  refreshColsButtons();
+  // Client view must not offer filters that reveal vendor status, price or turnaround.
+  [["filterOutreach"], ["dOutreach"], ["s-price"], ["s-tat"]].forEach(function (ids) {
+    var el = $(ids[0]); if (!el) return;
+    var f = el.closest(".field") || el.closest(".drawer-field"); if (f) f.style.display = cvw ? "none" : "";
+  });
+  syncDrawer();
+  $("footUpdated").textContent = state.last_updated_at ? "- Last Updated: " + fmtDateTime(state.last_updated_at) : "";
+  syncPageFooters(); syncSortBtns();
+}
+var SORT_CYCLE = [["serial_no", "#"], ["name", "Website"], ["vendor_price", "Vendor"], ["net_profit", "Profit"], ["followup", "Follow-up"]], sortIdx = 0;
+function cycleSort() { var cyc = sheetView === "client" ? [["serial_no", "#"], ["name", "Website"]] : SORT_CYCLE; sortIdx = (sortIdx + 1) % cyc.length; sortKey = cyc[sortIdx][0]; sortDir = 1; render(); toastMsg("Sorted by " + cyc[sortIdx][1] + "."); }
+var dateRange = { preset: "30d", from: "", to: "", compare: "none", lbl: "Last 30 days" };
+var draftRange = null, draftCal = null;
+function rangedSites() { if (sheetView === "client") return state.sites; return state.sites.filter(function (s) { return siteInRange(s, dateRange.from, dateRange.to); }); }
+function openDatePop() {
+  draftRange = Object.assign({}, dateRange);
+  var f = new Date(draftRange.from + "T00:00:00"); draftCal = { y: f.getFullYear(), m: f.getMonth() };
+  syncDraftInputs(); $("compareSel").value = draftRange.compare;
+  $("dateErr").hidden = true;
+  renderCals();
+  $("datePop").hidden = false;
+  $("dateRangeBtn").setAttribute("aria-expanded", "true");
+}
+function closeDatePop() { $("datePop").hidden = true; $("dateRangeBtn").setAttribute("aria-expanded", "false"); $("dateErr").hidden = true; }
+function syncDraftInputs() { $("fromInput").value = draftRange.from; $("toInput").value = draftRange.to; $("presetSel").value = draftRange.preset; }
+function renderCals() { renderCal($("calA"), draftCal.y, draftCal.m); var nb = draftCal.m === 11 ? { y: draftCal.y + 1, m: 0 } : { y: draftCal.y, m: draftCal.m + 1 }; renderCal($("calB"), nb.y, nb.m); }
+function renderCal(host, y, m) {
+  var first = new Date(y, m, 1), dow = first.getDay(), today = isoDay(new Date());
+  var h = '<div class="cal-head"><span><button type="button" data-nav="-12" aria-label="Prev year">&laquo;</button><button type="button" data-nav="-1" aria-label="Prev month">&lsaquo;</button></span><span>' + first.toLocaleDateString("en-GB", { month: "short", year: "numeric" }) + '</span><span><button type="button" data-nav="1" aria-label="Next month">&rsaquo;</button><button type="button" data-nav="12" aria-label="Next year">&raquo;</button></span></div>';
+  h += '<div class="cal-grid">' + ["Su", "Mo", "Tu", "We", "Th", "Fr", "Sa"].map(function (d) { return '<span class="wd">' + d + "</span>"; }).join("");
+  for (var i = 0; i < 42; i++) {
+    var dt = new Date(y, m, 1 - dow + i), iso = isoDay(dt), cls = dt.getMonth() !== m ? "dim" : "";
+    if (iso >= draftRange.from && iso <= draftRange.to) cls += " in";
+    if (iso === draftRange.from || iso === draftRange.to) cls += " sel";
+    if (iso === today) cls += " today";
+    h += '<button type="button" data-day="' + iso + '" class="' + cls.trim() + '">' + dt.getDate() + "</button>";
+  }
+  host.innerHTML = h + "</div>";
+  host.querySelectorAll("[data-nav]").forEach(function (b) {
+    b.addEventListener("click", function () { var n = +b.getAttribute("data-nav"); var d = new Date(draftCal.y, draftCal.m + n, 1); draftCal = { y: d.getFullYear(), m: d.getMonth() }; renderCals(); });
+  });
+  host.querySelectorAll("[data-day]").forEach(function (b) {
+    b.addEventListener("click", function () { pickDay(b.getAttribute("data-day")); });
+  });
+}
+function pickDay(iso) {
+  if (!draftRange.from || draftRange.to) { draftRange.from = iso; draftRange.to = ""; }
+  else if (iso < draftRange.from) { draftRange.from = iso; }
+  else { draftRange.to = iso; }
+  draftRange.preset = "custom";
+  syncDraftInputs(); renderCals();
+}
+function applyDate() {
+  var f = $("fromInput").value, t = $("toInput").value, err = $("dateErr");
+  if (!isValidDay(f) || !isValidDay(t) || f > t) { err.textContent = "Enter a valid range: From must be on or before To (YYYY-MM-DD)."; err.hidden = false; return; }
+  dateRange = { preset: draftRange.preset, from: f, to: t, compare: $("compareSel").value, lbl: draftRange.preset === "custom" ? fmtDate(f) + " - " + fmtDate(t) : $("presetSel").options[$("presetSel").selectedIndex].text };
+  closeDatePop(); render();
+  toastMsg("Showing " + fmtDate(f) + " to " + fmtDate(t) + ".");
+}
+function copyLink() { var u = location.href; function done() { toastMsg("Dashboard link copied."); } if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(u).then(done, function () { toastMsg("Copy the address from the address bar."); }); } else { toastMsg("Copy the address from the address bar."); } }
+function genReport() { buildReport(); $("reportSection").hidden = false; toastMsg("Report ready."); }
+function buildMoreMenu(menu, items) { if (!menu) return; items.forEach(function (b) { var m = document.createElement("button"); m.type = "button"; m.textContent = b[0]; m.addEventListener("click", function () { hideMenu(); b[1](); }); menu.appendChild(m); }); }
+var DRAWER_MAP = [["dNiche", "filterNiche", "niche", "Niche"], ["dOutreach", "filterOutreach", "outreach", "Outreach status"], ["dQuality", "filterQuality", "quality", "Quality"], ["dCriteria", "filterCriteria", "criteria", "Checks result"], ["dLinkType", "filterLinkType", "linkType", "Link type"], ["dRisk", "filterRisk", "risk", "Compliance risk"]];
+function buildFilterStore() {
+  var defs = [["filterNiche", "All niches", NICHES], ["filterOutreach", "All statuses", OUTREACH], ["filterQuality", "All quality", ["Verified", "Pending", "Rejected", "Flagged"]], ["filterCriteria", "All results", ["Meets", "Below", "Not Checked"]], ["filterLinkType", "All link types", ["Do-Follow", "Sponsored", "No-Follow", "Temporary", "Not Checked"]], ["filterRisk", "All risk levels", ["Low", "Medium", "High"]]];
+  var host = $("filterStore");
+  defs.forEach(function (d) { var s = document.createElement("select"); s.id = d[0]; s.add(new Option(d[1], "all")); d[2].forEach(function (v) { s.add(new Option(v, v)); }); host.appendChild(s); });
+}
+function fillDrawer() { DRAWER_MAP.forEach(function (m) { var d = $(m[0]), s = $(m[1]); if (d && s && !d.options.length) { for (var o of s.options) d.add(new Option(o.text, o.value)); } }); }
+function syncDrawer() { var ds = $("drawerSearch"); if (ds && document.activeElement !== ds) ds.value = filters.q; DRAWER_MAP.forEach(function (m) { var d = $(m[0]); if (d) d.value = filters[m[2]]; }); SHEET_FILTERS.forEach(f => { var d = $("s-" + f[0]); if (d) d.value = filters.sheet[f[0]] || "all"; }); }
+function openDrawer() { fillDrawer(); syncDrawer(); $("filterDrawer").classList.add("open"); $("drawerOverlay").hidden = false; }
+function closeDrawer() { $("filterDrawer").classList.remove("open"); if (!$("colsDrawer").classList.contains("open") && !$("smartDrawer").classList.contains("open")) $("drawerOverlay").hidden = true; }
+function closeDrawers() { $("filterDrawer").classList.remove("open"); $("colsDrawer").classList.remove("open"); $("smartDrawer").classList.remove("open"); $("drawerOverlay").hidden = true; }
+// Columns drawer: staged selection — ticking does not change the table until Apply.
+var colsDrawerView = "all", stagedCols = null;
+function colsDrawerCols() { return colsDrawerView === "client" ? CLIENT_COLUMNS : COLUMNS; }
+function colsDrawerVisible() { return colsDrawerView === "client" ? visibleClientCols : visibleCols; }
+function renderColsList() {
+  var host = $("colsList"); if (!host) return;
+  host.innerHTML = colsDrawerCols().map(function (c) {
+    var on = stagedCols.indexOf(c.key) !== -1;
+    return '<label class="col-row"><input type="checkbox" data-col="' + c.key + '"' + (on ? " checked" : "") + '><span class="col-row-name">' + esc(c.label) + (c.sheet && c.sheet !== c.label ? ' <span class="muted">(sheet: ' + esc(c.sheet) + ')</span>' : "") + '</span>' + (c.custom ? '<button type="button" class="col-remove" data-remove-col="' + c.key + '" aria-label="Remove ' + esc(c.label) + '">&#10005;</button>' : "") + "</label>";
+  }).join("");
+}
+function openColsDrawer() {
+  colsDrawerView = sheetView === "client" ? "client" : "all";
+  stagedCols = colsDrawerVisible().slice();
+  $("colsCustomForm").hidden = true; $("colsCustomName").value = "";
+  renderColsList();
+  $("colsDrawer").classList.add("open"); $("drawerOverlay").hidden = false;
+}
+function closeColsDrawer() { $("colsDrawer").classList.remove("open"); if (!$("filterDrawer").classList.contains("open") && !$("smartDrawer").classList.contains("open")) $("drawerOverlay").hidden = true; stagedCols = null; }
+function applyColsDrawer() {
+  if (!stagedCols) return;
+  if (colsDrawerView === "client") visibleClientCols = stagedCols.slice();
+  else visibleCols = stagedCols.slice();
+  saveCols(); refreshColsButtons(); render(); closeColsDrawer();
+}
+function addCustomColumn() {
+  var name = $("colsCustomName").value.trim();
+  if (!name) { toastMsg("Type a name for the custom field."); return; }
+  var cols = colsDrawerCols();
+  if (cols.some(function (c) { return c.label.toLowerCase() === name.toLowerCase(); })) { toastMsg("A column with that name already exists."); return; }
+  var key = "custom_" + Date.now();
+  var col = { key: key, label: name, custom: true };
+  cols.push(col);
+  customCols[colsDrawerView].push({ key: key, label: name, custom: true });
+  saveCustomCols();
+  stagedCols.push(key);
+  if (colsDrawerView === "client") visibleClientCols = visibleClientCols.concat([key]);
+  else visibleCols = visibleCols.concat([key]);
+  saveCols(); refreshColsButtons(); render();
+  $("colsCustomForm").hidden = true; $("colsCustomName").value = "";
+  renderColsList();
+  toastMsg("Custom column added: " + name);
+}
+function removeCustomColumn(key) {
+  ["all", "client"].forEach(function (v) {
+    var arr = v === "client" ? CLIENT_COLUMNS : COLUMNS;
+    var i = arr.findIndex(function (c) { return c.key === key; });
+    if (i !== -1) arr.splice(i, 1);
+    customCols[v] = customCols[v].filter(function (c) { return c.key !== key; });
+  });
+  visibleCols = visibleCols.filter(function (k) { return k !== key; });
+  visibleClientCols = visibleClientCols.filter(function (k) { return k !== key; });
+  if (stagedCols) stagedCols = stagedCols.filter(function (k) { return k !== key; });
+  state.sites.forEach(function (s) { if (s.custom) delete s.custom[key]; });
+  saveCustomCols(); saveCols(); save(); refreshColsButtons(); renderColsList(); render();
+  toastMsg("Custom column removed.");
+}
+// Top-bar 3-dot menu: All view gets the slimmed menu (exports + My sheet);
+// Client view keeps its client downloads. Rebuilt on every view change.
+var MI_CSV = [["Export CSV (shown)", function () { exportCSV(false); }]];
+var MI_CS = [["Client sheet (CSV, shown)", function () { exportSheet(true); }]];
+var MI_SMART = [["Smart lists", function () { hideMenu(); showView("smartlists"); }], ["Duplicates", function () { dupToast(); }]];
+
+function buildTopMenu() {
+  var m = $("moreMenu"); if (!m) return;
+  m.innerHTML = "";
+  var items = sheetView === "client"
+    ? MI_CS.concat(MI_SMART)
+    : MI_CSV.concat([["Export CSV (all)", function () { exportCSV(true); }], ["My sheet (CSV, shown)", function () { exportSheet(false); }]]);
+  buildMoreMenu(m, items.map(function (it) { return [it[0], function () { hideMenu(); it[1](); }]; }));
+}
+// Smart lists: saved filter sets (name + filters + sort + date range + view), localStorage only.
+var SMART_KEY = "gbob-smartlists-v1";
+var smartLists = [];
+function loadSmartLists() { try { var d = JSON.parse(localStorage.getItem(SMART_KEY) || "null"); if (Array.isArray(d)) smartLists = d; } catch (e) {} }
+function saveSmartLists() { try { localStorage.setItem(SMART_KEY, JSON.stringify(smartLists)); } catch (e) {} }
+loadSmartLists();
+function smartListCount(l) { try { return filterSites(state.sites, l.f || {}).length; } catch (e) { return 0; } }
+function renderSmartLists() {
+  var host = $("smartListRows"); if (!host) return;
+  var rows = '<div class="smart-list-row"><button type="button" class="smart-name" data-smart-apply="all">All</button><span class="smart-meta">' + state.sites.length + ' websites</span></div>';
+  if (!smartLists.length) rows += '<div class="smart-list-row"><span class="smart-meta">No smart lists yet</span></div>';
+  rows += smartLists.map(function (l) {
+    return '<div class="smart-list-row" data-smart-id="' + l.id + '"><button type="button" class="smart-name" data-smart-apply="' + l.id + '">' + esc(l.name) + '</button><span class="smart-meta">' + smartListCount(l) + ' websites - ' + esc(fmtDate(l.created)) + '</span><button type="button" class="btn" data-smart-rename="' + l.id + '">Rename</button><button type="button" class="btn" data-smart-delete="' + l.id + '">Delete</button></div>';
+  }).join("");
+  host.innerHTML = rows;
+}
+function startSmartRename(id) {
+  var l = null; smartLists.forEach(function (x) { if (x.id === id) l = x; });
+  if (!l) return;
+  var row = document.querySelector('[data-smart-id="' + id + '"]');
+  if (!row) return;
+  var nameBtn = row.querySelector(".smart-name");
+  if (!nameBtn) return;
+  var inp = document.createElement("input");
+  inp.type = "text"; inp.className = "ctl"; inp.value = l.name; inp.style.flex = "1";
+  nameBtn.replaceWith(inp); inp.focus(); inp.select();
+  var done = false;
+  var finish = function (save) {
+    if (done) return; done = true;
+    if (save) { var v = inp.value.trim(); if (v) { l.name = v; saveSmartLists(); } }
+    renderSmartLists();
+  };
+  inp.addEventListener("keydown", function (ev) { if (ev.key === "Enter") { ev.preventDefault(); finish(true); } if (ev.key === "Escape") finish(false); });
+  inp.addEventListener("blur", function () { finish(true); });
+}
+function applySmartList(id) {
+  if (id === "all") { filters = freshFilters(); sortKey = "serial_no"; sortDir = 1; page = 1; syncToolbarFilters(); showView(sheetView === "client" ? "client" : "all"); render(); toastMsg("Showing all websites."); return; }
+  var l = null; smartLists.forEach(function (x) { if (x.id === id) l = x; });
+  if (!l) return;
+  filters = JSON.parse(JSON.stringify(l.f || freshFilters()));
+  sortKey = l.sortKey || "serial_no"; sortDir = l.sortDir || 1;
+  if (l.dr) dateRange = JSON.parse(JSON.stringify(l.dr));
+  page = 1;
+  syncToolbarFilters();
+  showView(l.view === "client" ? "client" : "all");
+  render();
+  toastMsg("Smart list applied: " + l.name);
+}
+function syncToolbarFilters() {
+  var map = { filterNiche: "niche", filterOutreach: "outreach", filterQuality: "quality", filterCriteria: "criteria", filterLinkType: "linkType", filterRisk: "risk" };
+  Object.keys(map).forEach(function (id) { var el = $(id); if (el) el.value = filters[map[id]] || "all"; });
+  if ($("search")) $("search").value = filters.q || "";
+  if ($("clientSearch")) $("clientSearch").value = filters.q || "";
+}
+// Left "Add Smart List" drawer: name + the same filter controls as the Filters drawer,
+// staged in slDraft (the live table filters are not touched until the list is applied).
+var slDraft = null, slBuilt = false;
+function buildSmartDrawer() {
+  if (slBuilt) return;
+  $("slFields").innerHTML = DRAWER_MAP.map(function (m) { return '<div class="drawer-field"><label for="sl-' + m[2] + '">' + m[3] + '</label><select id="sl-' + m[2] + '" class="ctl"></select></div>'; }).join("");
+  $("slSheetFields").innerHTML = SHEET_FILTERS.map(function (f) { return '<div class="drawer-field"><label for="sl-s-' + f[0] + '">' + f[1] + '</label><select id="sl-s-' + f[0] + '" class="ctl"></select></div>'; }).join("");
+  DRAWER_MAP.forEach(function (m) {
+    var src = $(m[1]), dst = $("sl-" + m[2]);
+    if (src && dst) dst.innerHTML = src.innerHTML;
+    if (dst) dst.addEventListener("change", function (e) { if (slDraft) slDraft[m[2]] = e.target.value; });
+  });
+  SHEET_FILTERS.forEach(function (f) {
+    var src = $("s-" + f[0]), dst = $("sl-s-" + f[0]);
+    if (src && dst) dst.innerHTML = src.innerHTML;
+    if (dst) dst.addEventListener("change", function (e) { if (slDraft) { slDraft.sheet[f[0]] = e.target.value; } });
+  });
+  $("slSearch").addEventListener("input", function (e) { if (slDraft) slDraft.q = e.target.value; });
+  slBuilt = true;
+}
+function syncSmartDrawer() {
+  if (!slDraft) return;
+  $("slName").value = "";
+  $("slSearch").value = slDraft.q || "";
+  DRAWER_MAP.forEach(function (m) { var d = $("sl-" + m[2]); if (d) d.value = slDraft[m[2]] || "all"; });
+  SHEET_FILTERS.forEach(function (f) { var d = $("sl-s-" + f[0]); if (d) d.value = (slDraft.sheet && slDraft.sheet[f[0]]) || "all"; });
+  var cvw = sheetView === "client";
+  [["sl-outreach"], ["sl-s-price"], ["sl-s-tat"]].forEach(function (ids) {
+    var el = $(ids[0]); if (!el) return;
+    var fd = el.closest(".drawer-field"); if (fd) fd.style.display = cvw ? "none" : "";
+  });
+  $("slViewLabel").textContent = "Saving to: " + (cvw ? "Client Sheet" : "All Websites");
+}
+function openSmartDrawer() {
+  slDraft = JSON.parse(JSON.stringify(filters));
+  if (sheetView === "client") {
+    // Client view: a smart list must never store a vendor-only filter.
+    slDraft.outreach = "all";
+    if (slDraft.sheet) { slDraft.sheet.price = "all"; slDraft.sheet.tat = "all"; }
+  }
+  buildSmartDrawer(); syncSmartDrawer();
+  closeDrawers();
+  $("smartDrawer").classList.add("open"); $("drawerOverlay").hidden = false;
+}
+function closeSmartDrawer() { $("smartDrawer").classList.remove("open"); if (!$("filterDrawer").classList.contains("open") && !$("colsDrawer").classList.contains("open")) $("drawerOverlay").hidden = true; }
+function saveSmartList() {
+  var name = $("slName").value.trim();
+  if (!name) { toastMsg("Type a name for the smart list."); return; }
+  if (smartLists.some(function (l) { return l.name.toLowerCase() === name.toLowerCase(); })) { toastMsg("A smart list with that name already exists."); return; }
+  smartLists.push({ id: "sl_" + Date.now(), name: name, view: sheetView === "client" ? "client" : "all", f: slDraft, sortKey: sortKey, sortDir: sortDir, dr: JSON.parse(JSON.stringify(dateRange)), created: nowIso() });
+  saveSmartLists();
+  closeSmartDrawer();
+  showView("smartlists");
+  toastMsg("Smart list saved: " + name);
+}
+function applySetting(key, value) {
+  var old = state.settings[key];
+  if (old === value) return;
+  state.settings[key] = value;
+  recomputeAll(false);
+  logActivity("Settings", key, old, value);
+  dirty = true;
+  save();
+  render();
+  setStatus($("settingsStatus"), "Setting saved. Criteria results updated.", true);
+}
+function buildReport() {
+  var src = sheetView === "client" ? state.sites : rangedSites();
+  var total = src.length;
+  var byCriteria = {}, byRisk = {}, byNiche = {};
+  src.forEach(function (s) {
+    byCriteria[s.criteria_result] = (byCriteria[s.criteria_result] || 0) + 1;
+    byRisk[s.link_compliance_risk] = (byRisk[s.link_compliance_risk] || 0) + 1;
+    byNiche[s.niche] = (byNiche[s.niche] || 0) + 1;
+  });
+  var rows = function (obj) { return Object.keys(obj).map(function (k) { return "<tr><td>" + esc(k) + "</td><td>" + obj[k] + "</td></tr>"; }).join(""); };
+  var low = src.filter(s => s.criteria_result === "Below");
+  var high = src.filter(s => s.link_compliance_risk === "High");
+  var head = "<p><strong>Date:</strong> " + esc(fmtDateTime(nowIso())) + " - <strong>Total websites:</strong> " + total + "</p>";
+  var tables = "<h3>Criteria result</h3><table><tbody>" + rows(byCriteria) + "</tbody></table>" +
+    "<h3>Compliance risk</h3><table><tbody>" + rows(byRisk) + "</tbody></table>" +
+    "<h3>Niche</h3><table><tbody>" + rows(byNiche) + "</tbody></table>";
+  var attn = function (extra) { return "<h3>Needs attention</h3><ul>" +
+    "<li>" + high.length + " site(s) at High compliance risk" + (high.length ? ": " + esc(high.map(s => s.name).join(", ")) : "") + "</li>" +
+    "<li>" + low.length + " site(s) Below criteria" + (low.length ? ": " + esc(low.map(s => s.name + " (" + s.failed_criteria.join(", ") + ")").join("; ")) : "") + "</li>" + extra + "</ul>"; };
+  var html = head + tables + attn("");
+  if (sheetView !== "client") {
+    // My view only: outreach counts and profit.
+    var byOutreach = {};
+    src.forEach(function (s) { byOutreach[s.outreach_status] = (byOutreach[s.outreach_status] || 0) + 1; });
+    var estProfit = src.reduce(function (a, s) { var p = computeProfit(s); return a + (p == null ? 0 : p); }, 0);
+    var pipelineProfit = src.filter(s => s.outreach_status !== "Deal Finalized" && s.outreach_status !== "Rejected").reduce((a, s) => { var p = computeProfit(s); return a + (p == null ? 0 : p); }, 0);
+    var noPrice = src.filter(s => s.vendor_price == null);
+    html = head +
+      "<p class=\"muted\">Date range: " + esc(fmtDate(dateRange.from)) + " to " + esc(fmtDate(dateRange.to)) + " - " + total + " of " + state.sites.length + " websites with activity in this range.</p>" +
+      "<h3>Outreach</h3><table><tbody>" + rows(byOutreach) + "</tbody></table>" + tables +
+      "<p><strong>Estimated total profit:</strong> " + esc(fmtMoney(estProfit)) + " &nbsp; <strong>Pipeline profit:</strong> " + esc(fmtMoney(pipelineProfit)) + "</p>" +
+      attn("<li>" + noPrice.length + " site(s) with no vendor price yet (profit not set)</li>");
+  }
+  html += "<p class='muted'>Thresholds: DA/DR min " + state.settings.min_da_dr + ", ideal " + state.settings.ideal_da_dr + "; traffic min " + fmtNum(state.settings.min_traffic) + "; spam max " + state.settings.max_spam_score + "%; Tier-1 min " + state.settings.min_tier1_pct + "%; referring domains min " + state.settings.min_referring_domains + "; domain age min " + state.settings.min_domain_age_years + " years; traffic drop max " + state.settings.max_traffic_drop_pct + "%; links per post max " + state.settings.max_external_links + "; inactive max " + state.settings.max_inactive_months + " months; Sponsored: " + (state.settings.accept_sponsored ? "Yes" : "No") + "; No-Follow: " + (state.settings.accept_nofollow ? "Yes" : "No") + ".</p>";
+  $("reportBox").innerHTML = html;
+}
+function downloadBlob(blob, filename) {
+  var a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = filename;
+  document.body.appendChild(a);
+  a.click();
+  setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 500);
+}
+function exportCSV(full) {
+  var list = full ? state.sites.slice() : sortSites(filterSites(state.sites, filters), sortKey, sortDir);
+  downloadBlob(new Blob([buildCsv(list)], { type: "text/csv;charset=utf-8" }), "gbob-websites.csv");
+  toastMsg("CSV downloaded: " + list.length + " website(s).");
+}
+function backupJson() {
+  var data = { version: state.version, last_updated_at: state.last_updated_at, settings: state.settings, sites: state.sites, activity_log: state.activity };
+  downloadBlob(new Blob([JSON.stringify(data, null, 2)], { type: "application/json" }), "sites-backup-" + new Date().toISOString().slice(0, 10) + ".json");
+  dirty = false;
+  setStatus($("backupStatus"), "Backup downloaded.", true);
+}
+function metricRow(label, value, source, checkedOn) {
+  var v = value == null || value === "" ? "Not checked" : String(value);
+  var meta = [];
+  if (source) meta.push("Source: " + source);
+  if (checkedOn) meta.push("Checked: " + checkedOn);
+  return "<dt>" + esc(label) + "</dt><dd>" + esc(v) + (meta.length ? " <span class='muted'>(" + esc(meta.join(" | ")) + ")</span>" : "") + "</dd>";
+}
+function openDetail(serial) {
+  var s = state.sites.find(function (x) { return x.serial_no === serial; });
+  if (!s) return;
+  // Client view: source lines name the vendor contact ("Vendor email ... (Alston Antony, editor)"), so drop them.
+  var src = sheetView === "client" ? "" : (s.metrics_source || ""), on = sheetView === "client" ? "" : (s.metrics_checked_on || "");
+  function mr(l, v, s2, o2) { return metricRow(l, v, s2 === undefined ? src : s2, o2 === undefined ? on : o2); }
+  var groups = [
+    ["A. Authority", [mr("DA (Moz)", s.da_moz), mr("DR (Ahrefs)", s.dr_ahrefs), mr("Referring domains", s.referring_domains), mr("Domain age (years)", s.domain_age_years)]],
+    ["B. Traffic", [mr("Monthly traffic", fmtNum(s.monthly_traffic)), mr("Organic traffic", fmtNum(s.organic_traffic)), mr("Organic keywords", s.organic_keywords), mr("Traffic trend, 6 months (%)", s.traffic_trend_6m_pct), mr("Top country", s.top_country), mr("Tier-1 traffic (%)", s.traffic_tier1_pct)]],
+    ["C. Trust & Safety", [mr("Spam score", s.spam_score), mr("On Google (indexed)", s.google_indexed), mr("Safe Browsing", s.safe_browsing_status), mr("HTTPS", s.https_status), mr("History check (Wayback)", s.wayback_check), mr("Ownership changed", s.ownership_change)]],
+    ["D. Content & Editorial", [mr("Editorial policy page", s.editorial_policy_url), mr("Real author bios", s.author_bios_present), mr("AI-written content", s.ai_content_flag), mr("Last post date", fmtDate(s.last_post_date)), mr("Posts per month", s.posts_per_month)]],
+    ["E. Link Rules", [mr("Link type", s.link_type), mr("Max links per post", s.external_links_per_post_max), mr("Anchor text policy", s.anchor_policy), mr("Disclosure", s.disclosure_label), mr("Compliance risk", s.link_compliance_risk, "Rule: " + RISK_RULE, "")]],
+    ["F. Vendor", [mr("Vendor price", fmtMoney(s.vendor_price)), mr("Turnaround (days)", s.vendor_turnaround_days), mr("Response time", s.vendor_response_time), mr("Payment terms", s.payment_terms), mr("Revision policy", s.revision_policy), mr("Word count limit", s.word_count_limit)]],
+    ["G. Client Fit", [mr("Client content accepted", s.client_content_allowed), mr("Client price", fmtMoney(s.client_price)), mr("Net profit", fmtMoney(computeProfit(s)), "", ""), mr("Outreach status", s.outreach_status, "", ""), mr("Follow-up date", fmtDate(s.follow_up_date), "", ""), mr("Notes", sheetView === "client" ? cleanClientNotes(s.notes || "") : s.notes, "", "")]]
+  ];
+  if (sheetView === "client") {
+    // Client view: no vendor price, payment terms, contact, status, follow-up or original notes anywhere.
+    groups = [
+      groups[0], groups[1], groups[2], groups[3], groups[4],
+      ["F. Price & Timing", [mr("Price", "To be confirmed", "", ""), mr("Turnaround", "To be confirmed", "", ""), mr("Word count limit", s.word_count_limit)]],
+      ["G. Notes", [mr("Notes", cleanClientNotes(s.notes || ""), "", "")]]
+    ];
+  }
+  $("detailTitle").textContent = s.name + " - details";
+  $("detailBody").innerHTML = '<div class="detail-summary"><span class="badge ' + badgeClass(s.criteria_result, "criteria") + '">Criteria: ' + esc(s.criteria_result) + '</span> <span class="badge ' + badgeClass(s.link_compliance_risk, "risk") + '">Risk: ' + esc(s.link_compliance_risk) + '</span> <span class="badge ' + badgeClass(s.quality_status, "quality") + '">' + esc(s.quality_status) + "</span>" +
+    (s.failed_criteria && s.failed_criteria.length ? "<p><strong>Checks not passed:</strong> " + esc(s.failed_criteria.join(", ")) + "</p>" : "") +
+    (s.red_flags ? "<p><strong>Red flags:</strong> " + esc(s.red_flags) + "</p>" : "") +
+    "<p><strong>Checks run:</strong> " + computeCriteria(s, state.settings).checked + "</p></div>" +
+    groups.map(function (g) { return '<section class="detail-group"><h3>' + esc(g[0]) + "</h3><dl>" + g[1].join("") + "</dl></section>"; }).join("");
+  var dlg = $("detailDialog");
+  if (typeof dlg.showModal === "function") dlg.showModal();
+}
+var YN = ["Not Checked", "Yes", "No"];
+var M0 = 'min="0"', MM = 'min="0" max="100"';
+var FORM_GROUPS = [
+["Basics", [
+["fName", "Website name *", "t", "required"],
+["fUrl", "Website address (URL) *", "u", "required", "", "", "Must start with http:// or https://. No duplicate addresses."],
+["fNiche", "Primary niche *", "s", "required", NICHES, "Choose a niche"],
+["fNiche2", "Secondary niche (optional)", "s", "", NICHES, "None"],
+["fEditor", "Editor name", "t"],
+["fEmail", "Contact email", "e"],
+["fForm", "Contact form page (URL)", "u"]
+]],
+["A. Authority", [
+["fDa", "DA (Moz)", "n", MM],
+["fDr", "DR (Ahrefs)", "n", MM],
+["fRefDom", "Referring domains", "n", M0],
+["fDomAge", "Domain age (years)", "n", M0]
+]],
+["B. Traffic", [
+["fTraffic", "Monthly traffic", "n", M0],
+["fOrgTraffic", "Organic traffic (monthly)", "n", M0],
+["fOrgKw", "Organic keywords", "n", M0],
+["fTrend", "Traffic change, last 6 months (%)", "n"],
+["fCountry", "Top country", "t"],
+["fTier1", "Traffic from Tier-1 countries (%)", "n", MM]
+]],
+["C. Trust & Safety", [
+["fSpam", "Spam score (%)", "n", 'min="0" max="100" step="0.1"'],
+["fIndexed", "On Google (indexed)", "s", "", YN],
+["fSafe", "Safe Browsing status", "s", "", ["Not Checked", "Safe", "Unsafe"]],
+["fHttps", "Uses HTTPS", "s", "", YN],
+["fWayback", "History check (Wayback)", "s", "", ["Not Checked", "Clean", "Suspicious"]],
+["fOwner", "Ownership changed", "s", "", YN]
+]],
+["D. Content & Editorial", [
+["fPolicy", "Editorial policy page (URL)", "u"],
+["fBios", "Real author bios shown", "s", "", YN],
+["fAi", "AI-written content found", "s", "", YN],
+["fLastPost", "Last post date", "d"],
+["fPostsMo", "Posts per month", "n", M0]
+]],
+["E. Link Rules", [
+["fLinkType", "Link type", "s", "", ["Not Checked", "Do-Follow", "Sponsored", "No-Follow", "Temporary"]],
+["fMaxLinks", "Links allowed per post (max)", "n", M0],
+["fAnchor", "Anchor text policy", "t"],
+["fDisclosure", "Paid links labelled (disclosure)", "s", "", YN]
+]],
+["F. Vendor", [
+["fVendor", "Vendor price (USD)", "n", M0],
+["fTurnaround", "Turnaround (days)", "n", M0],
+["fResponse", "Response time", "t"],
+["fPayTerms", "Payment terms", "t"],
+["fRevision", "Revision policy", "t"],
+["fWordLimit", "Word count limit", "t"]
+]],
+["G. Client Fit", [
+["fClientFit", "Client content accepted", "s", "", YN],
+["fClient", "Client price (USD)", "n", M0],
+["fNotes", "Notes", "a"]
+]]
+];
+
+
+
+
+function readSel(id) { var el = $(id); return el ? el.value : "Not Checked"; }
+
+
+var SHEET_FILTERS = [["language", "Language"], ["sponsored", "Sponsored"], ["price", "Price"], ["tat", "Turnaround"], ["words", "Words"], ["dr", "DR"], ["traffic", "Traffic"]];
+function buildSheetFields() {
+  var host = $("sheetFields");
+  if (!host || host.dataset.built) return;
+  host.innerHTML = SHEET_FILTERS.map(function (f) {
+    return '<div class="drawer-field"><label for="s-' + f[0] + '">' + f[1] + '</label><select id="s-' + f[0] + '" class="ctl"></select></div>';
+  }).join("");
+  host.dataset.built = "1";
+  SHEET_FILTERS.forEach(f => {
+    var sel = $("s-" + f[0]);
+    sel.add(new Option("All", "all"));
+    Array.from(new Set(state.sites.map(s => sheetVal(s, f[0])))).sort().forEach(v => sel.add(new Option(v, v)));
+    sel.addEventListener("change", e => { filters.sheet[f[0]] = e.target.value; page = 1; render(); });
+  });
+}
+function exportSheet(client) {
+  var list = sortSites(filterSites(state.sites, filters), sortKey, sortDir);
+  var tag = client ? "client" : "my";
+  var hdrs = client ? SHEET_CLIENT_HEADERS : SHEET_INTERNAL_HEADERS, row = client ? sheetRowClient : sheetRowInternal;
+  downloadBlob(new Blob([buildCsv(list, hdrs, row)], { type: "text/csv;charset=utf-8" }), "gbob-" + tag + "-sheet.csv");
+  toastMsg((client ? "Client sheet" : "My sheet") + " downloaded: " + list.length + " website(s), shown list.");
+}
+function dupToast() { var seen = {}, dups = []; state.sites.forEach(function (s) { var u = normalizeUrl(s.url); if (seen[u]) dups.push(s.name); else seen[u] = 1; }); toastMsg(dups.length ? "Duplicate website addresses: " + dups.join(", ") + "." : "No duplicate website addresses found."); }
+function on(id, fn) { var el = $(id); if (el) el.addEventListener("click", fn); }
+function hideMenu() { ["moreMenu", "dashMoreMenu"].forEach(function (id) { var m = $(id); if (m) m.hidden = true; }); }
+function wireEvents() {
+  buildFilterStore();
+  $("drawerFields").innerHTML = DRAWER_MAP.map(function (m) { return '<div class="drawer-field"><label for="' + m[0] + '">' + m[3] + '</label><select id="' + m[0] + '" class="ctl"></select></div>'; }).join("");
+  fillDrawer();
+  buildSheetFields();
+  $("sheetView").addEventListener("change", e => { sheetView = e.target.value; render(); });
+  on("filtersBtn", openDrawer);
+  on("drawerClose", closeDrawer);
+  on("drawerOverlay", closeDrawers);
+  on("drawerApply", closeDrawer);
+  on("drawerClear", function () { $("clearFilters").click(); });
+  $("drawerSearch").addEventListener("input", function (e) { filters.q = e.target.value; $("search").value = e.target.value; page = 1; render(); });
+  DRAWER_MAP.forEach(function (m) { $(m[0]).addEventListener("change", function (e) { filters[m[2]] = e.target.value; $(m[1]).value = e.target.value; page = 1; render(); }); });
+  on("sortBtn", cycleSort);
+  on("sortBtnClient", cycleSort);
+  on("filtersBtnClient", openDrawer);
+  on("unsavedPill", function () { toastMsg("Changes are saved on this device only. Download a backup to keep them."); });
+  on("unsavedPillClient", function () { toastMsg("Changes are saved on this device only. Download a backup to keep them."); });
+  on("menuBtn", function () { document.body.classList.toggle("nav-open"); });
+  var r0 = presetRange("30d", isoDay(new Date())); dateRange = { preset: "30d", from: r0.from, to: r0.to, compare: "none", lbl: "Last 30 days" };
+  if (wireEvents._dateWired) { /* date controls already wired (boot runs again after Reset) */ }
+  else { wireEvents._dateWired = true;
+  
+  on("dashRefresh", function () { render(); toastMsg("Dashboard refreshed."); });
+  on("dashShare", copyLink);
+  on("dashMoreBtn", function () { var m = $("dashMoreMenu"); m.hidden = !m.hidden; });
+  buildMoreMenu($("dashMoreMenu"), MI_CSV.map(function (m) { return [m[0], function () { hideMenu(); m[1](); }]; }).concat([["Generate Report", function () { hideMenu(); genReport(); }], ["Settings", function () { hideMenu(); showView("settings"); }]]));
+  $("dashViewSel").addEventListener("change", function (e) { showView(e.target.value); });
+  on("dateRangeBtn", function () { if ($("datePop").hidden) openDatePop(); else closeDatePop(); });
+  on("dateCancel", closeDatePop);
+  on("dateApply", applyDate);
+  $("presetSel").addEventListener("change", function (e) {
+    var v = e.target.value;
+    if (v === "custom") { draftRange.preset = "custom"; return; }
+    var r = presetRange(v, isoDay(new Date()));
+    draftRange.from = r.from; draftRange.to = r.to; draftRange.preset = v;
+    var f = new Date(r.from + "T00:00:00"); draftCal = { y: f.getFullYear(), m: f.getMonth() };
+    syncDraftInputs(); renderCals();
+  });
+  $("compareSel").addEventListener("change", function (e) { draftRange.compare = e.target.value; });
+  ["fromInput", "toInput"].forEach(function (id) {
+    $(id).addEventListener("change", function (e) {
+      draftRange.preset = "custom"; $("presetSel").value = "custom";
+      draftRange[id === "fromInput" ? "from" : "to"] = e.target.value;
+      if (isValidDay(draftRange.from)) { var f = new Date(draftRange.from + "T00:00:00"); draftCal = { y: f.getFullYear(), m: f.getMonth() }; renderCals(); }
+    });
+  });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") { closeDatePop(); closeDrawers(); closeColMenu(); } });
+  document.addEventListener("click", function (e) { if (!e.target.closest("#datePop, #dateRangeBtn, #dashMoreMenu, #dashMoreBtn")) { closeDatePop(); var dm = $("dashMoreMenu"); if (dm) dm.hidden = true; } });
+  }
+
+  // Top bar: list switcher, Smart Lists, Add Smart List, 3-dot menu, Import, Add Website.
+  on("viewTab", function () { showView(sheetView === "client" ? "client" : "all"); });
+  on("smartTab", function () { showView("smartlists"); });
+  on("addSmartListBtn", openSmartDrawer);
+  on("topMoreBtn", function () { var m = $("moreMenu"); m.hidden = !m.hidden; });
+  
+  
+  on("drawerSaveSmart", openSmartDrawer);
+  on("newSmartListBtn", openSmartDrawer);
+  on("smartClose", closeSmartDrawer);
+  on("smartCancel", closeSmartDrawer);
+  on("smartSave", saveSmartList);
+  $("smartListRows").addEventListener("click", function (e) {
+    var ap = e.target.closest("[data-smart-apply]");
+    if (ap) { applySmartList(ap.getAttribute("data-smart-apply")); return; }
+    var rn = e.target.closest("[data-smart-rename]");
+    if (rn) { startSmartRename(rn.getAttribute("data-smart-rename")); return; }
+    var del = e.target.closest("[data-smart-delete]");
+    if (del) {
+      var id = del.getAttribute("data-smart-delete");
+      if (del.textContent === "Confirm?") { smartLists = smartLists.filter(function (l) { return l.id !== id; }); saveSmartLists(); renderSmartLists(); toastMsg("Smart list deleted."); }
+      else { del.textContent = "Confirm?"; setTimeout(function () { if (del.isConnected) del.textContent = "Delete"; }, 4000); }
+      return;
+    }
+  });
+  // Column chooser: right-side drawer with staged Cancel/Apply.
+  loadColWidths();
+  $("colsList").addEventListener("change", function (e) {
+    var cb = e.target.closest("input[data-col]"); if (!cb || !stagedCols) return;
+    var k = cb.getAttribute("data-col");
+    stagedCols = cb.checked ? stagedCols.concat([k]) : stagedCols.filter(function (x) { return x !== k; });
+  });
+  $("colsList").addEventListener("click", function (e) {
+    var b = e.target.closest("[data-remove-col]"); if (!b) return;
+    removeCustomColumn(b.getAttribute("data-remove-col"));
+  });
+  on("colsBtn", openColsDrawer);
+  on("colsBtnClient", openColsDrawer);
+  on("colsClose", closeColsDrawer);
+  on("colsCancel", closeColsDrawer);
+  on("colsApply", applyColsDrawer);
+  on("colsAddFieldBtn", function () { var f = $("colsCustomForm"); f.hidden = !f.hidden; if (!f.hidden) $("colsCustomName").focus(); });
+  on("colsCustomAdd", addCustomColumn);
+  on("colsReset", function () { resetColWidths(colsDrawerView); });
+  $("colsCustomName").addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); addCustomColumn(); } });
+  if (!wireEvents._colWired) { wireEvents._colWired = true;
+  $("colMenu").addEventListener("click", function (e) {
+    var b = e.target.closest("[data-act]"); if (!b || !colMenuCtx) return;
+    var view = colMenuCtx.view, key = colMenuCtx.key, act = b.getAttribute("data-act");
+    if (act === "asc" || act === "desc") { sortKey = key; sortDir = act === "asc" ? 1 : -1; closeColMenu(); render(); }
+    else if (act === "hide") { if (view === "client") toggleClientCol(key, false); else toggleCol(key, false); closeColMenu(); }
+    else if (act === "resize") { var w = +$("colMenuWidth").value || COL_W; w = Math.max(COL_MIN, Math.min(COL_MAX, w)); colW[view] = colW[view] || {}; colW[view][key] = w; saveColWidths(); closeColMenu(); render(); }
+    else if (act === "freeze") { colFrozen[view] = colFrozen[view] === key ? null : key; saveColWidths(); closeColMenu(); render(); }
+    else if (act === "wrap") { colWrap[view] = colWrap[view] || {}; colWrap[view][key] = !colWrap[view][key]; saveColWidths(); closeColMenu(); render(); }
+  });
+  var drag = null;
+  document.addEventListener("pointerdown", function (e) {
+    var h = e.target.closest ? e.target.closest(".col-resize") : null;
+    if (!h) return;
+    var view = h.getAttribute("data-view"), key = h.getAttribute("data-resize");
+    var vis = view === "client" ? visibleClientColumns() : visibleColumns();
+    var idx = -1; vis.forEach(function (c, i) { if (c.key === key) idx = i; });
+    var col = h.closest("table").querySelectorAll("col")[idx + 1];
+    if (!col) return;
+    drag = { view: view, key: key, x: e.clientX, w: colWidthFor(view, key), col: col, cur: 0 };
+    document.body.classList.add("resizing");
+    e.preventDefault();
+  });
+  document.addEventListener("pointermove", function (e) {
+    if (!drag) return;
+    var w = Math.max(COL_MIN, Math.min(COL_MAX, drag.w + (e.clientX - drag.x)));
+    drag.col.style.width = w + "px"; drag.cur = w;
+  });
+  document.addEventListener("pointerup", function () {
+    if (!drag) return;
+    if (drag.cur) { colW[drag.view] = colW[drag.view] || {}; colW[drag.view][drag.key] = drag.cur; saveColWidths(); }
+    drag = null; document.body.classList.remove("resizing");
+  });
+  document.addEventListener("contextmenu", function (e) {
+    var th = e.target.closest ? e.target.closest("th[data-col]") : null;
+    if (!th) return;
+    e.preventDefault();
+    openColMenu(th.getAttribute("data-view"), th.getAttribute("data-col"), e.clientX, e.clientY);
+  });
+  }
+
+  $("clientSearch").addEventListener("input", function (e) { filters.q = e.target.value; $("search").value = e.target.value; page = 1; render(); });
+  ["filterNiche", "filterOutreach", "filterQuality", "filterCriteria", "filterLinkType", "filterRisk"].forEach(function (id) {
+    $(id).addEventListener("change", function (e) {
+      var map = { filterNiche: "niche", filterOutreach: "outreach", filterQuality: "quality", filterCriteria: "criteria", filterLinkType: "linkType", filterRisk: "risk" };
+      filters[map[id]] = e.target.value;
+      page = 1;
+      render();
+    });
+  });
+  $("search").addEventListener("input", function (e) { filters.q = e.target.value; page = 1; render(); });
+  $("clearFilters").addEventListener("click", function () {
+    filters = freshFilters();
+    page = 1;
+    ["filterNiche", "filterOutreach", "filterQuality", "filterCriteria", "filterLinkType", "filterRisk"].forEach(function (id) { $(id).value = "all"; });
+    $("search").value = "";
+    render();
+  });
+  document.addEventListener("click", function (e) {
+    if (!e.target.closest("#moreMenu, #topMoreBtn")) hideMenu();
+    var cmb = e.target.closest(".col-menu-btn");
+    if (cmb) { var r = cmb.getBoundingClientRect(); openColMenu(cmb.getAttribute("data-view"), cmb.getAttribute("data-colmenu"), r.left, r.bottom + 4); return; }
+    if (!e.target.closest("#colMenu")) closeColMenu();
+    var pg = e.target.closest(".page-prev, .page-next");
+    if (pg) { if (pg.classList.contains("page-prev") && page > 1) page--; if (pg.classList.contains("page-next") && page < totalPages) page++; render(); return; }
+    var nav = e.target.closest(".sn");
+    if (nav) { e.preventDefault(); showView(nav.getAttribute("data-nav")); return; }
+    var sortBtn = e.target.closest("[data-sort]");
+    if (sortBtn) {
+      var key = sortBtn.getAttribute("data-sort");
+      if (sortKey === key) sortDir = -sortDir; else { sortKey = key; sortDir = 1; }
+      render();
+      return;
+    }
+    var det = e.target.closest("[data-detail]");
+    if (det) { openDetail(+det.getAttribute("data-detail")); return; }
+  });
+  document.addEventListener("change", function (e) {
+    var el = e.target;
+    if (el.matches(".page-size")) { perPage = +el.value || 20; page = 1; render(); return; }
+    if (el.matches(".row-check-all")) { var tb = el.closest("table"); if (tb) tb.querySelectorAll(".row-check").forEach(function (cb) { cb.checked = el.checked; }); return; }
+    if (el.matches("[data-setting]")) {
+      var key = el.getAttribute("data-setting");
+      var val = +el.value;
+      if (isNaN(val) || val < 0) { el.value = state.settings[key]; setStatus($("settingsStatus"), "That value must be 0 or more.", false); return; }
+      applySetting(key, val);
+      return;
+    }
+    
+  });
+  
+  
+  
+  $("detailClose").addEventListener("click", function () { $("detailDialog").close(); });
+  $("backupBtn").addEventListener("click", backupJson);
+  $("resetBtn").addEventListener("click", function () {
+    if (!confirm("Reset to the shared data? Changes saved on this device will be lost.")) return;
+    try { localStorage.removeItem(LS_KEY); } catch (e) { /* ignore */ }
+    dirty = false;
+    boot();
+    setStatus($("backupStatus"), "Reset to shared data.", true);
+  });
+  $("printReport").addEventListener("click", function () { window.print(); });
+  $("resetSettingsBtn").addEventListener("click", function () {
+    var old = JSON.stringify(state.settings);
+    state.settings = JSON.parse(JSON.stringify(DEFAULT_SETTINGS));
+    recomputeAll(false);
+    logActivity("Settings", "Reset to defaults", old, JSON.stringify(state.settings));
+    save();
+    render();
+    setStatus($("settingsStatus"), "Settings reset to defaults.", true);
+  });
+  $("acceptSponsored").addEventListener("change", function (e) { applySetting("accept_sponsored", e.target.checked); });
+  $("acceptNofollow").addEventListener("change", function (e) { applySetting("accept_nofollow", e.target.checked); });
+}
+function boot() {
+  var cached = null;
+  try { cached = JSON.parse(localStorage.getItem(LS_KEY) || "null"); } catch (e) { cached = null; }
+  function startWith(data) {
+    loadState(data);
+    wireEvents();
+    showView("all");
+  }
+  fetch("sites.json", { cache: "no-store" }).then(function (r) {
+    if (!r.ok) throw new Error("sites.json not found");
+    return r.json();
+  }).then(function (fresh) {
+    if (cached && cached.last_updated_at && cached.last_updated_at === fresh.last_updated_at && (cached.sites || []).length) {
+      startWith(cached);
+    } else {
+      startWith(fresh);
+      save();
+    }
+  }).catch(function () {
+    if (cached && (cached.sites || []).length) { startWith(cached); toastMsg("Showing the saved copy. Could not reach sites.json."); }
+    else {
+      $("rows").innerHTML = '<tr class="empty-row"><td colspan="13">Could not load the website list. Check your connection and refresh the page.</td></tr>';
+      wireEvents();
+      renderSettings();
+    }
+  });
+}
+document.addEventListener("DOMContentLoaded", boot);
+</script>
+</body>
+</html>
