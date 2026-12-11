@@ -1093,7 +1093,7 @@ function cellFor(s, key) {
   var profit = computeProfit(s);
   switch (key) {
     case "serial_no": return s.serial_no;
-    case "name": return '<a href="' + esc(s.url) + '" target="_blank" rel="noopener">' + esc(s.name) + "</a>";
+    case "name": return '<a href="' + esc(s.url) + '" target="_blank" rel="noopener">' + esc(s.name) + "</a>" + (s.client_verified === true ? ' <span class="badge b-green">Client Verified</span>' : '');
     case "niche": return esc(s.niche) + (s.secondary_niche ? "<br><span class='muted'>" + esc(s.secondary_niche) + "</span>" : "");
     case "dr": return s.dr_ahrefs == null ? '<span class="muted">Not checked</span>' : esc(String(s.dr_ahrefs));
     case "traffic": { var t = sheetTraffic(s); return t == null ? '<span class="muted">Not listed</span>' : esc(fmtNum(t)); }
@@ -1164,11 +1164,13 @@ function renderSummary() {
   if (dateRange.compare === "prev") { var pr = prevRange(dateRange.from, dateRange.to); prev = summarizeRange(state.sites.filter(function (s) { return siteInRange(s, pr.from, pr.to); })); }
   var emailed = list.filter(function (s) { return s.first_email_date; }).length;
   var replied = list.filter(function (s) { return s.reply_date || s.outreach_status === "Replied"; }).length;
+  var verified = list.filter(function (s) { return s.client_verified === true; }).length;
   var fups = list.filter(function (s) { return s.followup_due_date || s.follow_up_date || s.followup_sent_date; }).length;
   cards = [
     ["Total Websites", sum.total, prev ? prev.total + " websites" : ""],
     ["Emails Sent", emailed, ""],
     ["Replied", replied, ""],
+    ["Client Verified", verified, ""],
     ["Follow-ups", fups, ""],
     ["Deals Closed", sum.closed, prev ? String(prev.closed) : ""],
     ["High-Compliance-Risk Sites", sum.highRisk, prev ? String(prev.highRisk) : ""]
@@ -1755,6 +1757,8 @@ function openDetail(serial) {
   }
   $("detailTitle").textContent = s.name + " - details";
   $("detailBody").innerHTML = '<div class="detail-summary"><span class="badge ' + badgeClass(s.criteria_result, "criteria") + '">Criteria: ' + esc(s.criteria_result) + '</span> <span class="badge ' + badgeClass(s.link_compliance_risk, "risk") + '">Risk: ' + esc(s.link_compliance_risk) + '</span> <span class="badge ' + badgeClass(s.quality_status, "quality") + '">' + esc(s.quality_status) + "</span>" +
+    (s.client_verified === true ? ' <span class="badge b-green">Client Verified</span>' : (s.client_verified === false ? ' <span class="badge b-neutral">Not client-verified</span>' : '')) +
+    (s.client_verified_basis ? "<p><strong>Client check (11 Dec 2026):</strong> " + esc(s.client_verified_basis) + "</p>" : "") +
     (s.failed_criteria && s.failed_criteria.length ? "<p><strong>Checks not passed:</strong> " + esc(s.failed_criteria.join(", ")) + "</p>" : "") +
     (s.red_flags ? "<p><strong>Red flags:</strong> " + esc(s.red_flags) + "</p>" : "") +
     "<p><strong>Checks run:</strong> " + computeCriteria(s, state.settings).checked + "</p></div>" +

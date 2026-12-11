@@ -1,5 +1,5 @@
 {
- "version": "2.2.12",
+ "version": "2.2.13",
  "last_updated": "2026-12-11",
  "last_updated_at": "2026-12-10T11:42:16+05:00",
  "settings": {
@@ -299,7 +299,7 @@
    "niche": "SaaS & Enterprise Tech",
    "secondary_niche": null,
    "topics": "SaaS, AI tools, AI SEO, AI marketing, marketing automation, chatbots and AI agents, lifetime deals, AI affiliate programs",
-   "da_moz": null,
+   "da_moz": 32,
    "dr_ahrefs": 64,
    "monthly_traffic": 200000,
    "top_country": null,
@@ -319,7 +319,7 @@
    "metrics_source": "Site + RDAP",
    "metrics_checked_on": "",
    "created_at": "2026-12-08",
-   "updated_at": "",
+   "updated_at": "2026-12-11",
    "wfu": "https://zplatform.ai/submit-guest-post/",
    "req": "1,500 to 3,500 words, original, with hands-on data and screenshots. Byline and author bio block.",
    "link": "Author bio link",
@@ -373,10 +373,17 @@
    "follow_up_note": "",
    "metric_sources": {
     "dr_ahrefs": "Vendor email, Alston Antony, 9 Dec 2026",
-    "monthly_traffic": "Vendor email, Alston Antony, 9 Dec 2026: ~13,000 monthly organic sessions (Ahrefs) / 200K+ monthly visitors (Cloudflare)"
+    "monthly_traffic": "Vendor email, Alston Antony, 9 Dec 2026: ~13,000 monthly organic sessions (Ahrefs) / 200K+ monthly visitors (Cloudflare)",
+    "da_moz": {
+     "source": "Moz DA via DupliChecker",
+     "checked_on": "2026-12-11"
+    }
    },
    "payment_terms": "Razorpay (international cards/PayPal), Dodo Payments, Payoneer, or Wise; upfront or within 24-48 hours after live delivery",
-   "revision_policy": "5-day link restoration or refund guarantee"
+   "revision_policy": "5-day link restoration or refund guarantee",
+   "client_verified": true,
+   "client_verified_on": "2026-12-11",
+   "client_verified_basis": "DA 32 (Moz via DupliChecker, 11 Dec 2026), organic traffic 13,000 (vendor reply, Ahrefs). DR 64 is above 60 so it does not count; DA 32 passes. Note: HypeStat SEMrush organic shows 23/month, conflicts with the vendor Ahrefs figure; vendor figure kept."
   },
   {
    "id": 5,
@@ -490,7 +497,7 @@
    "metrics_source": "Site + RDAP",
    "metrics_checked_on": "",
    "created_at": "2026-12-08",
-   "updated_at": "",
+   "updated_at": "2026-12-11",
    "wfu": "https://firmsexplorer.com/write-for-us/",
    "req": "800 to 3,000+ words, original and accurate. 2 to 3 backlinks to your own site and 1 to 2 trusted external links. 1 to 3 images.",
    "link": "2 to 3 backlinks to your own site",
@@ -518,7 +525,7 @@
    "sort": null,
    "referring_domains": null,
    "domain_age_years": null,
-   "organic_traffic": null,
+   "organic_traffic": 0,
    "organic_keywords": null,
    "traffic_trend_6m_pct": null,
    "google_indexed": "Not Checked",
@@ -542,7 +549,15 @@
    "failed_criteria": [],
    "follow_up_date": null,
    "follow_up_note": "",
-   "metric_sources": {}
+   "metric_sources": {
+    "organic_traffic": {
+     "source": "SiteChecker organic traffic checker",
+     "checked_on": "2026-12-11"
+    }
+   },
+   "client_verified": false,
+   "client_verified_on": "2026-12-11",
+   "client_verified_basis": "No verified DA/DR/AS (HypeStat Authority Score 25 is HypeStat own score, not Semrush AS); organic traffic essentially 0 (SiteChecker 0.16 in last 30 days). Fails both parts."
   },
   {
    "id": 7,
@@ -747,7 +762,7 @@
    "metrics_source": "Site + RDAP",
    "metrics_checked_on": "",
    "created_at": "2026-12-08",
-   "updated_at": "2026-12-10",
+   "updated_at": "2026-12-11",
    "wfu": "https://cubbbix.com/write-for-us/",
    "req": "1,000+ words, original, written by a human. Max 2 links. Sponsored only, clearly marked Sponsored.",
    "link": "Paid links are rel=sponsored, NOT dofollow",
@@ -820,7 +835,10 @@
    },
    "payment_terms": "Payment after link is live (bank transfer, PayPal or Payoneer)",
    "revision_policy": "Human review",
-   "vendor_response_time": "48 hours"
+   "vendor_response_time": "48 hours",
+   "client_verified": true,
+   "client_verified_on": "2026-12-11",
+   "client_verified_basis": "DR 37 (Ahrefs, Nov 2026, self-stated), organic traffic 8,700. Checked 11 Dec 2026."
   },
   {
    "id": 10,
@@ -1103,7 +1121,7 @@
    "niche": "B2B",
    "secondary_niche": "SaaS & Enterprise Tech",
    "topics": "Technology, SaaS, SEO, digital marketing, business software and tools, freelancing and client work",
-   "da_moz": null,
+   "da_moz": 2,
    "dr_ahrefs": null,
    "monthly_traffic": null,
    "top_country": null,
@@ -1123,7 +1141,7 @@
    "metrics_source": "Site + RDAP",
    "metrics_checked_on": "",
    "created_at": "2026-12-08",
-   "updated_at": "2026-12-10",
+   "updated_at": "2026-12-11",
    "wfu": "https://alidigitalgrowth.com/write-for-us",
    "req": "1,500+ words, original, not published elsewhere. 1 dofollow in body + 1 dofollow in byline. No gambling, CBD, crypto, adult. Topics: technology, SaaS, SEO, digital marketing.",
    "link": "1 dofollow in body + 1 dofollow in byline, permanent, no sponsored label",
@@ -1179,11 +1197,18 @@
     "vendor_price": {
      "source": "Site's own page (published price)",
      "checked_on": "2026-12-08"
+    },
+    "da_moz": {
+     "source": "Moz DA via DupliChecker",
+     "checked_on": "2026-12-11"
     }
    },
    "payment_terms": "Payoneer; $10 after draft approval, before publication",
    "revision_policy": "Edited for clarity",
-   "vendor_response_time": "1-2 working days review"
+   "vendor_response_time": "1-2 working days review",
+   "client_verified": false,
+   "client_verified_on": "2026-12-11",
+   "client_verified_basis": "DA 2 (Moz via DupliChecker, 11 Dec 2026), below 20; traffic unverified (not in HypeStat database, no SimilarWeb data). Fails."
   },
   {
    "id": 14,
@@ -1560,7 +1585,7 @@
    "metrics_source": "Site + RDAP",
    "metrics_checked_on": "2026-12-10",
    "created_at": "2026-12-08",
-   "updated_at": "2026-12-10",
+   "updated_at": "2026-12-11",
    "wfu": "https://moosend.com/contact-us/write-for-us/",
    "req": "Word count not stated on the page. Topics: email, automation, digital marketing. Pitch through the form, follow-up within 4 weeks if accepted. Publish in 4 to 12 weeks. Max 4 guest spots a month.",
    "link": "Not stated on the page",
@@ -1618,7 +1643,10 @@
      "checked_on": "2026-12-08"
     }
    },
-   "vendor_response_time": "4 weeks"
+   "vendor_response_time": "4 weeks",
+   "client_verified": false,
+   "client_verified_on": "2026-12-11",
+   "client_verified_basis": "No verified DA/DR/AS (HypeStat Authority Score 44 is HypeStat own score, not Semrush AS); traffic 147,900 passes but authority is not verified. Also a free contributor programme, not a paid placement."
   },
   {
    "id": 19,
@@ -1648,7 +1676,7 @@
    "metrics_source": "Site + RDAP",
    "metrics_checked_on": "2026-12-10",
    "created_at": "2026-12-08",
-   "updated_at": "2026-12-10",
+   "updated_at": "2026-12-11",
    "wfu": "https://www.convert.com/write-for-us",
    "req": "Written by a human, well researched, deeply personal. Google Form on the page ONLY (no pitches outside it). Only 1 percent of drafts are published. Word count not stated on the page.",
    "link": "1 dofollow backlink",
@@ -1706,7 +1734,10 @@
      "checked_on": "2026-12-08"
     }
    },
-   "vendor_response_time": "7 business days"
+   "vendor_response_time": "7 business days",
+   "client_verified": false,
+   "client_verified_on": "2026-12-11",
+   "client_verified_basis": "No verified DA/DR/AS (HypeStat Authority Score 44 is HypeStat own score, not Semrush AS); traffic 40,000 passes but authority is not verified. Also free editorial only, do not email again."
   },
   {
    "id": 20,
@@ -1826,13 +1857,13 @@
    "criteria_result": "Not Checked",
    "metrics_checked_on": "",
    "created_at": "2026-12-10",
-   "updated_at": "",
+   "updated_at": "2026-12-11",
    "id": 21,
    "serial_no": 21,
    "name": "SaaSpirate",
    "url": "https://saaspirate.com/",
    "dr_ahrefs": 67,
-   "organic_traffic": null,
+   "organic_traffic": 914,
    "vendor_price": 129,
    "client_price": 154,
    "net_profit": 25,
@@ -1840,7 +1871,16 @@
    "notes": "Reply 9 Dec, Alston Antony.",
    "metrics_source": "Site + RDAP",
    "payment_terms": "Razorpay (international cards/PayPal), Dodo Payments, Payoneer, or Wise; upfront or within 24-48 hours after live delivery",
-   "revision_policy": "5-day link restoration or refund guarantee"
+   "revision_policy": "5-day link restoration or refund guarantee",
+   "client_verified": false,
+   "client_verified_on": "2026-12-11",
+   "client_verified_basis": "DR 67 above 60; no verified DA or AS (HypeStat Authority Score 31 is HypeStat own score, not Semrush AS); SEMrush organic traffic 914/month (HypeStat, data May 2021, stale), below 1,000. Fails both parts.",
+   "metric_sources": {
+    "organic_traffic": {
+     "source": "HypeStat SEMrush organic (May 2021, stale)",
+     "checked_on": "2026-12-11"
+    }
+   }
   },
   {
    "niche": "SaaS & Enterprise Tech",
@@ -1857,7 +1897,7 @@
    "criteria_result": "Not Checked",
    "metrics_checked_on": "",
    "created_at": "2026-12-10",
-   "updated_at": "",
+   "updated_at": "2026-12-11",
    "id": 22,
    "serial_no": 22,
    "name": "WebTransport",
@@ -1871,7 +1911,10 @@
    "notes": "Reply 9 Dec, Alston Antony.",
    "metrics_source": "Site + RDAP",
    "payment_terms": "Razorpay (international cards/PayPal), Dodo Payments, Payoneer, or Wise; upfront or within 24-48 hours after live delivery",
-   "revision_policy": "5-day link restoration or refund guarantee"
+   "revision_policy": "5-day link restoration or refund guarantee",
+   "client_verified": true,
+   "client_verified_on": "2026-12-11",
+   "client_verified_basis": "DR 55 (vendor reply, 9 Dec 2026), organic traffic 2,500 (vendor reply). Checked 11 Dec 2026."
   },
   {
    "niche": "SaaS & Enterprise Tech",
@@ -1888,7 +1931,7 @@
    "criteria_result": "Not Checked",
    "metrics_checked_on": "",
    "created_at": "2026-12-10",
-   "updated_at": "",
+   "updated_at": "2026-12-11",
    "id": 23,
    "serial_no": 23,
    "name": "AIToolsMarketer",
@@ -1902,7 +1945,10 @@
    "notes": "Reply 9 Dec, Alston Antony.",
    "metrics_source": "Site + RDAP",
    "payment_terms": "Razorpay (international cards/PayPal), Dodo Payments, Payoneer, or Wise; upfront or within 24-48 hours after live delivery",
-   "revision_policy": "5-day link restoration or refund guarantee"
+   "revision_policy": "5-day link restoration or refund guarantee",
+   "client_verified": true,
+   "client_verified_on": "2026-12-11",
+   "client_verified_basis": "DR 54 (vendor reply, 9 Dec 2026), organic traffic 1,800 (vendor reply). Checked 11 Dec 2026."
   },
   {
    "niche": "SaaS & Enterprise Tech",
@@ -1919,13 +1965,13 @@
    "criteria_result": "Not Checked",
    "metrics_checked_on": "",
    "created_at": "2026-12-10",
-   "updated_at": "",
+   "updated_at": "2026-12-11",
    "id": 24,
    "serial_no": 24,
    "name": "WPBundle",
    "url": "https://wpbundle.net/",
    "dr_ahrefs": 44,
-   "organic_traffic": 1000,
+   "organic_traffic": 788,
    "vendor_price": 55,
    "client_price": 80,
    "net_profit": 25,
@@ -1933,7 +1979,16 @@
    "notes": "Reply 9 Dec, Alston Antony.",
    "metrics_source": "Site + RDAP",
    "payment_terms": "Razorpay (international cards/PayPal), Dodo Payments, Payoneer, or Wise; upfront or within 24-48 hours after live delivery",
-   "revision_policy": "5-day link restoration or refund guarantee"
+   "revision_policy": "5-day link restoration or refund guarantee",
+   "client_verified": false,
+   "client_verified_on": "2026-12-11",
+   "client_verified_basis": "DR 44 passes, but traffic 788/month (HypeStat, 11 Dec 2026), below 1,000. Vendor said about 1,000 sessions; live check shows under 1,000. Fails traffic.",
+   "metric_sources": {
+    "organic_traffic": {
+     "source": "HypeStat",
+     "checked_on": "2026-12-11"
+    }
+   }
   },
   {
    "niche": "SaaS & Enterprise Tech",
@@ -1950,7 +2005,7 @@
    "criteria_result": "Not Checked",
    "metrics_checked_on": "",
    "created_at": "2026-12-10",
-   "updated_at": "",
+   "updated_at": "2026-12-11",
    "id": 25,
    "serial_no": 25,
    "name": "Advice.lk",
@@ -1964,7 +2019,10 @@
    "notes": "Reply 9 Dec, Alston Antony.",
    "metrics_source": "Site + RDAP",
    "payment_terms": "Razorpay (international cards/PayPal), Dodo Payments, Payoneer, or Wise; upfront or within 24-48 hours after live delivery",
-   "revision_policy": "5-day link restoration or refund guarantee"
+   "revision_policy": "5-day link restoration or refund guarantee",
+   "client_verified": true,
+   "client_verified_on": "2026-12-11",
+   "client_verified_basis": "DR 44 (vendor reply, 9 Dec 2026), organic traffic 1,500 (vendor reply). Checked 11 Dec 2026."
   },
   {
    "id": 26,
@@ -4363,6 +4421,11 @@
    "ts": "2026-12-11T08:00:00+05:00",
    "record": "Cubbbix",
    "detail": "Replied 10 Dec 2026 (Baber): guest post $30 sponsored / $60 permanent dofollow; link insertion $25 sponsored / $50 dofollow. Status Email Sent to Replied, follow-up cancelled. Vendor $60, client $85."
+  },
+  {
+   "ts": "2026-12-11T10:00:00+05:00",
+   "record": "Client Verified tags",
+   "detail": "Verified 5 of 11 replied sites under the permanent rule (any one of DA/DR/AS 20-60 and traffic over 1,000): zPlatform, Cubbbix, WebTransport, AIToolsMarketer, Advice.lk. Not verified: SaaSpirate, Firms Explorer, Ali Digital Growth, Moosend, Convert, WPBundle."
   }
  ]
 }
